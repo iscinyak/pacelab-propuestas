@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es" data-base="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PaceLab Club | Temporada 2027 de carreras en Panamá</title>
+  <meta name="description" content="Seis carreras en Panamá de marzo a octubre de 2027: Potrerillos Trail, Hybrid Race, Night Running, Reto Cerro San Cristóbal, Splash Color Run y Carrera Extrema.">
+  <meta name="theme-color" content="#090e1c">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PA">
+  <meta property="og:site_name" content="PaceLab Club">
+  <meta property="og:title" content="PaceLab Club | Temporada 2027">
+  <meta property="og:description" content="Seis carreras en Panamá, de marzo a octubre. Cada una con su mascota y su medalla.">
+  <meta property="og:image" content="https://www.pacelabpanama.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <script>try{if(sessionStorage.getItem("pl-transition")){document.documentElement.classList.add("pt-enter");sessionStorage.removeItem("pl-transition")}}catch(e){}</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap hdr">
+      <a href="index.html" class="hdr__logo" aria-label="PaceLab Club, inicio">
+        <img src="../assets/img/logo-pacelab-blanco.png" alt="PaceLab Club" width="696" height="160">
+      </a>
+      <nav class="hdr__nav" aria-label="Principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="informacion.html">Información</a>
+        <a href="https://fotos.pacelabpanama.com/">Fotos</a>
+      </nav>
+      <a href="inscripcion.html" class="btn btn--grad btn--sm hdr__cta">Inscríbete</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO: próxima carrera con cuenta regresiva ============ -->
+    <section class="hero2">
+      <span class="glow glow--teal" aria-hidden="true"></span>
+      <span class="glow glow--orange" aria-hidden="true"></span>
+      <svg class="lanes" viewBox="0 0 1200 600" aria-hidden="true">
+        <defs><linearGradient id="lapGrad" x1="0" x2="1"><stop offset="0" stop-color="#00b0b0"/><stop offset=".5" stop-color="#dfca4b"/><stop offset="1" stop-color="#fc984a"/></linearGradient></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="40" y="40" width="1120" height="520" rx="260"/>
+          <rect x="95" y="95" width="1010" height="410" rx="205"/>
+          <rect x="150" y="150" width="900" height="300" rx="150"/>
+          <rect x="205" y="205" width="790" height="190" rx="95"/>
+        </g>
+        <rect class="lanes__lap" x="40" y="40" width="1120" height="520" rx="260" fill="none" stroke="url(#lapGrad)" stroke-width="5" stroke-linecap="round" pathLength="1000"/>
+        <rect class="lanes__lap lanes__lap--2" x="150" y="150" width="900" height="300" rx="150" fill="none" stroke="url(#lapGrad)" stroke-width="4" stroke-linecap="round" pathLength="1000"/>
+      </svg>
+
+      <div class="wrap hero2__grid">
+        <div class="hero2__copy">
+          <h1 class="enter" style="--i:0">Temporada <span>2027</span></h1>
+          <p class="lead enter" style="--i:1">Seis carreras en Panamá, de marzo a octubre: trail, nocturna, híbrida, color run y obstáculos. Cada una con su mascota y su medalla.</p>
+          <div class="actions enter" style="--i:2">
+            <a href="inscripcion.html" class="btn btn--grad">Inscribirme ahora</a>
+            <a href="eventos.html" class="btn btn--light">Ver calendario</a>
+          </div>
+        </div>
+
+        <aside class="spot enter" style="--i:2" id="spotlight" aria-label="Próxima carrera" hidden>
+          <div class="spot__poster"><img id="spotPoster" alt="" width="960" height="1280"></div>
+          <div class="spot__body">
+            <span class="spot__label"><span class="live-dot" aria-hidden="true"></span>Próxima carrera</span>
+            <h2 class="spot__name" id="spotName">Potrerillos Trail</h2>
+            <p class="spot__when" id="spotWhen"></p>
+            <div class="countdown" role="timer" aria-label="Tiempo que falta para la próxima carrera">
+              <div><strong data-u="d">0</strong><span>días</span></div>
+              <div><strong data-u="h">00</strong><span>horas</span></div>
+              <div><strong data-u="m">00</strong><span>min</span></div>
+              <div><strong data-u="s">00</strong><span>seg</span></div>
+            </div>
+            <button type="button" class="btn btn--light btn--sm" id="spotOpen" data-race-open="">Ver detalles</button>
+          </div>
+          <img class="spot__mascot" id="spotMascot" alt="" width="233" height="280">
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ RUTA 2027 ============ -->
+    <section class="sec route">
+      <div class="wrap">
+        <div class="sec__head">
+          <h2>La ruta 2027</h2>
+          <p class="lead">Seis paradas de marzo a octubre. Toca una carrera para ver su ficha.</p>
+        </div>
+        <!-- Se llena desde js/datos.js (CARRERAS) -->
+        <ol class="route__track" data-route></ol>
+        <a class="link-arrow" href="eventos.html">
+          Ver todas las carreras
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ MEDALLAS ============ -->
+    <section class="sec sec--alt medals2">
+      <div class="wrap medals2__grid">
+        <div class="medals2__copy">
+          <h2>Una medalla por carrera. Colecciónalas todas.</h2>
+          <p class="lead">Cada carrera tiene su mascota y su medalla. Corre la temporada completa y arma tu colección 2027.</p>
+          <a href="inscripcion.html" class="btn btn--grad">Empezar mi colección</a>
+        </div>
+        <div class="medals2__art">
+          <img src="../assets/img/medallas-recorte.webp" width="960" height="812" loading="lazy"
+               alt="Las cinco medallas 2027: Potrerillos Trail, Night Running, Reto Cerro San Cristóbal, Splash Color Run y Carrera Extrema">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOTOS (portal fotos.pacelabpanama.com) ============ -->
+    <section class="photos2">
+      <img class="photos2__bg" src="https://fotos.pacelabpanama.com/assets/portada.jpg" alt="" width="933" height="1400" loading="lazy">
+      <div class="wrap photos2__in">
+        <h2>¿Corriste la Carrera Extrema 2026?</h2>
+        <p class="lead">Más de 3.500 fotos oficiales de la carrera. Busca tu número de dorsal y descárgalas gratis.</p>
+        <a class="btn btn--white" href="https://fotos.pacelabpanama.com/">Buscar mis fotos</a>
+      </div>
+    </section>
+
+    <!-- ============ CIERRE ============ -->
+    <section class="cta2">
+      <div class="wrap cta2__in">
+        <div>
+          <h2>Tu próxima meta empieza aquí</h2>
+          <p class="lead">Elige tu carrera y asegura tu cupo en un par de minutos por WhatsApp o con el formulario.</p>
+          <div class="actions">
+            <a href="inscripcion.html" class="btn btn--dark">Inscribirme</a>
+            <a href="informacion.html" class="btn btn--outline-dark">Conocer PaceLab</a>
+          </div>
+        </div>
+        <img class="cta2__crew" src="../assets/img/mascotas-grupo.webp" alt="" width="1308" height="1100" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__grid">
+      <div class="foot__brand">
+        <img src="../assets/img/logo-pacelab-blanco.png" alt="PaceLab Club" width="696" height="160" loading="lazy">
+        <p>Carreras y cronometraje en Panamá.</p>
+        <img class="foot__partner" src="../assets/img/logo-sportline-blanco.png" alt="Sportline" width="899" height="80" loading="lazy">
+      </div>
+      <div>
+        <p class="foot__title">Explora</p>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="eventos.html">Eventos 2027</a></li>
+          <li><a href="informacion.html">Información</a></li>
+          <li><a href="https://fotos.pacelabpanama.com/">Fotos</a></li>
+          <li><a href="inscripcion.html">Inscripción</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot__title">Contacto</p>
+        <ul>
+          <li><a href="mailto:info@pacelabpanama.com">info@pacelabpanama.com</a></li>
+          <li><a href="inscripcion.html" data-wa-link>WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/pacelab.club/" target="_blank" rel="noopener">Instagram @pacelab.club</a></li>
+          <li>Panamá, República de Panamá</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot__bottom">
+      <span>© <span id="year">2026</span> PaceLab Club. Todos los derechos reservados.</span>
+      <a href="#top">Volver arriba</a>
+    </div>
+    <div class="wrap powered"><span>Powered by</span><img src="../assets/img/cinyak-logo-blanco.svg" alt="Cinyak" width="28" height="30" loading="lazy"></div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Navegación móvil">
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Inicio</span></a>
+    <a href="eventos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span>Eventos</span></a>
+    <a href="inscripcion.html" class="tabbar__main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Inscríbete</span></a>
+    <a href="informacion.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span>Info</span></a>
+    <a href="https://fotos.pacelabpanama.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Fotos</span></a>
+  </nav>
+
+  <a class="wa-fab" href="inscripcion.html" data-wa-link aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>
+  </a>
+
+  <script src="../js/datos.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

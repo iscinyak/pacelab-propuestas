@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="es" data-base="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Inscripción | PaceLab Club</title>
+  <meta name="description" content="Inscríbete en las carreras 2027 de PaceLab Club: elige tu carrera y distancia, completa tus datos y confirma en 4 pasos.">
+  <meta name="theme-color" content="#090e1c">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <script>try{if(sessionStorage.getItem("pl-transition")){document.documentElement.classList.add("pt-enter");sessionStorage.removeItem("pl-transition")}}catch(e){}</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-inscripcion">
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap hdr">
+      <a href="index.html" class="hdr__logo" aria-label="PaceLab Club, inicio">
+        <img src="../assets/img/logo-pacelab-blanco.png" alt="PaceLab Club" width="696" height="160">
+      </a>
+      <nav class="hdr__nav" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="informacion.html">Información</a>
+        <a href="https://fotos.pacelabpanama.com/">Fotos</a>
+      </nav>
+      <a href="inscripcion.html" class="btn btn--grad btn--sm hdr__cta">Inscríbete</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="phead">
+      <span class="glow glow--teal" aria-hidden="true"></span>
+      <svg class="lanes" viewBox="0 0 1200 600" aria-hidden="true">
+        <defs><linearGradient id="lapGrad" x1="0" x2="1"><stop offset="0" stop-color="#00b0b0"/><stop offset=".5" stop-color="#dfca4b"/><stop offset="1" stop-color="#fc984a"/></linearGradient></defs>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="40" y="40" width="1120" height="520" rx="260"/>
+          <rect x="95" y="95" width="1010" height="410" rx="205"/>
+          <rect x="150" y="150" width="900" height="300" rx="150"/>
+        </g>
+        <rect class="lanes__lap" x="40" y="40" width="1120" height="520" rx="260" fill="none" stroke="url(#lapGrad)" stroke-width="5" stroke-linecap="round" pathLength="1000"/>
+      </svg>
+      <div class="wrap">
+        <h1 class="enter" style="--i:0">Inscripción</h1>
+        <p class="lead enter" style="--i:1">Elige tu carrera, completa tus datos y confirma. Son 4 pasos.</p>
+      </div>
+    </section>
+
+    <section class="sec sec--tight">
+      <div class="wrap reg">
+
+        <!-- ============ FORMULARIO ============ -->
+        <div class="reg__panel">
+          <form class="reg__form" id="regForm" novalidate>
+            <ol class="stepper" aria-label="Pasos de la inscripción">
+              <li class="is-current" data-step-dot aria-current="step"><span class="stepper__num">1</span><span class="stepper__label">Carrera</span></li>
+              <li data-step-dot><span class="stepper__num">2</span><span class="stepper__label">Tus datos</span></li>
+              <li data-step-dot><span class="stepper__num">3</span><span class="stepper__label">Salud</span></li>
+              <li data-step-dot><span class="stepper__num">4</span><span class="stepper__label">Confirmar</span></li>
+            </ol>
+            <div class="stepper__bar" aria-hidden="true"><span id="regProgress"></span></div>
+
+            <!-- Paso 1: Carrera -->
+            <fieldset class="reg__step is-active" data-step>
+              <legend class="reg__title"><h2 tabindex="-1">Elige tu carrera</h2></legend>
+              <p class="reg__intro">Todas las carreras de la temporada 2027 que tienen inscripciones abiertas.</p>
+
+              <fieldset class="field">
+                <legend class="field__label">Carrera</legend>
+                <div class="race-options" id="raceOptions"></div>
+                <p class="field__error" id="err-carrera"></p>
+              </fieldset>
+
+              <div class="reg__grid">
+                <fieldset class="field">
+                  <legend class="field__label">Distancia</legend>
+                  <div class="pills" id="distOptions"></div>
+                  <p class="field__error" id="err-distancia"></p>
+                </fieldset>
+
+                <fieldset class="field">
+                  <legend class="field__label">Talla de camiseta</legend>
+                  <div class="pills">
+                    <label class="pill"><input type="radio" name="talla" value="XS" required><span>XS</span></label>
+                    <label class="pill"><input type="radio" name="talla" value="S"><span>S</span></label>
+                    <label class="pill"><input type="radio" name="talla" value="M"><span>M</span></label>
+                    <label class="pill"><input type="radio" name="talla" value="L"><span>L</span></label>
+                    <label class="pill"><input type="radio" name="talla" value="XL"><span>XL</span></label>
+                    <label class="pill"><input type="radio" name="talla" value="XXL"><span>XXL</span></label>
+                  </div>
+                  <p class="field__error" id="err-talla"></p>
+                </fieldset>
+              </div>
+            </fieldset>
+
+            <!-- Paso 2: Datos del corredor -->
+            <fieldset class="reg__step" data-step hidden>
+              <legend class="reg__title"><h2 tabindex="-1">Tus datos</h2></legend>
+              <p class="reg__intro">Escríbelos como aparecen en tu cédula o pasaporte: así saldrán en los resultados.</p>
+
+              <div class="reg__grid">
+                <div class="field">
+                  <label for="f-nombre">Nombre</label>
+                  <input id="f-nombre" name="nombre" type="text" autocomplete="given-name" required aria-describedby="err-nombre">
+                  <p class="field__error" id="err-nombre"></p>
+                </div>
+                <div class="field">
+                  <label for="f-apellido">Apellido</label>
+                  <input id="f-apellido" name="apellido" type="text" autocomplete="family-name" required aria-describedby="err-apellido">
+                  <p class="field__error" id="err-apellido"></p>
+                </div>
+                <div class="field">
+                  <label for="f-documento">Cédula o pasaporte</label>
+                  <input id="f-documento" name="documento" type="text" inputmode="text" autocomplete="off" required pattern="[A-Za-z0-9\- ]{5,20}" placeholder="8-123-4567" aria-describedby="err-documento">
+                  <p class="field__error" id="err-documento"></p>
+                </div>
+                <div class="field">
+                  <label for="f-nacimiento">Fecha de nacimiento</label>
+                  <input id="f-nacimiento" name="nacimiento" type="date" autocomplete="bday" required min="1925-01-01" aria-describedby="err-nacimiento hint-edad">
+                  <p class="field__hint" id="hint-edad"></p>
+                  <p class="field__error" id="err-nacimiento"></p>
+                </div>
+                <fieldset class="field">
+                  <legend class="field__label">Sexo</legend>
+                  <div class="pills">
+                    <label class="pill"><input type="radio" name="sexo" value="Femenino" required><span>Femenino</span></label>
+                    <label class="pill"><input type="radio" name="sexo" value="Masculino"><span>Masculino</span></label>
+                  </div>
+                  <p class="field__error" id="err-sexo"></p>
+                </fieldset>
+                <div class="field">
+                  <label for="f-nacionalidad">Nacionalidad <span class="field__opt">(opcional)</span></label>
+                  <input id="f-nacionalidad" name="nacionalidad" type="text" autocomplete="country-name" list="paises" placeholder="Panamá">
+                  <datalist id="paises">
+                    <option value="Panamá"></option><option value="Colombia"></option><option value="Venezuela"></option><option value="Costa Rica"></option>
+                    <option value="Estados Unidos"></option><option value="México"></option><option value="Nicaragua"></option><option value="España"></option>
+                  </datalist>
+                </div>
+                <div class="field">
+                  <label for="f-correo">Correo</label>
+                  <input id="f-correo" name="correo" type="email" autocomplete="email" required aria-describedby="err-correo">
+                  <p class="field__error" id="err-correo"></p>
+                </div>
+                <div class="field">
+                  <label for="f-correo2">Confirma tu correo</label>
+                  <input id="f-correo2" name="correo2" type="email" autocomplete="off" required aria-describedby="err-correo2">
+                  <p class="field__error" id="err-correo2"></p>
+                </div>
+                <div class="field">
+                  <label for="f-whatsapp">WhatsApp</label>
+                  <input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+0-9 \-()]{7,18}" placeholder="6123-4567" aria-describedby="err-whatsapp">
+                  <p class="field__error" id="err-whatsapp"></p>
+                </div>
+                <div class="field">
+                  <label for="f-equipo">Equipo o club <span class="field__opt">(opcional)</span></label>
+                  <input id="f-equipo" name="equipo" type="text" autocomplete="organization">
+                </div>
+
+                <!-- Solo para menores de 18 años el día de la carrera -->
+                <div class="reg__minor field--full" id="minorBlock" hidden>
+                  <p class="reg__minor-note">Tendrás menos de 18 años el día de la carrera. Necesitamos los datos de tu padre, madre o tutor.</p>
+                  <div class="field">
+                    <label for="f-tutor">Nombre del padre, madre o tutor</label>
+                    <input id="f-tutor" name="tutor" type="text" autocomplete="off" aria-describedby="err-tutor">
+                    <p class="field__error" id="err-tutor"></p>
+                  </div>
+                  <div class="field">
+                    <label for="f-tutorDocumento">Cédula del padre, madre o tutor</label>
+                    <input id="f-tutorDocumento" name="tutorDocumento" type="text" autocomplete="off" pattern="[A-Za-z0-9\- ]{5,20}" aria-describedby="err-tutorDocumento">
+                    <p class="field__error" id="err-tutorDocumento"></p>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Paso 3: Salud y emergencia -->
+            <fieldset class="reg__step" data-step hidden>
+              <legend class="reg__title"><h2 tabindex="-1">Salud y emergencia</h2></legend>
+              <p class="reg__intro">Solo lo usa el equipo médico si algo pasa durante la carrera.</p>
+
+              <div class="reg__grid">
+                <div class="field">
+                  <label for="f-emergenciaNombre">Contacto de emergencia</label>
+                  <input id="f-emergenciaNombre" name="emergenciaNombre" type="text" autocomplete="off" required placeholder="Nombre y apellido" aria-describedby="err-emergenciaNombre">
+                  <p class="field__error" id="err-emergenciaNombre"></p>
+                </div>
+                <div class="field">
+                  <label for="f-emergenciaTelefono">Teléfono del contacto</label>
+                  <input id="f-emergenciaTelefono" name="emergenciaTelefono" type="tel" inputmode="tel" autocomplete="off" required pattern="[+0-9 \-()]{7,18}" placeholder="6123-4567" aria-describedby="err-emergenciaTelefono">
+                  <p class="field__error" id="err-emergenciaTelefono"></p>
+                </div>
+                <div class="field">
+                  <label for="f-parentesco">Parentesco</label>
+                  <div class="select">
+                    <select id="f-parentesco" name="parentesco" required aria-describedby="err-parentesco">
+                      <option value="">Selecciona</option>
+                      <option>Madre o padre</option>
+                      <option>Pareja</option>
+                      <option>Hija o hijo</option>
+                      <option>Hermana o hermano</option>
+                      <option>Amiga o amigo</option>
+                      <option>Otro</option>
+                    </select>
+                  </div>
+                  <p class="field__error" id="err-parentesco"></p>
+                </div>
+                <div class="field">
+                  <label for="f-sangre">Tipo de sangre</label>
+                  <div class="select">
+                    <select id="f-sangre" name="sangre" required aria-describedby="err-sangre">
+                      <option value="">Selecciona</option>
+                      <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+                      <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+                      <option>No lo sé</option>
+                    </select>
+                  </div>
+                  <p class="field__error" id="err-sangre"></p>
+                </div>
+                <div class="field field--full">
+                  <label for="f-salud">Condiciones médicas, alergias o medicamentos <span class="field__opt">(opcional)</span></label>
+                  <textarea id="f-salud" name="salud" rows="3" placeholder="Ej. asma, alergia a la penicilina"></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Paso 4: Confirmar -->
+            <fieldset class="reg__step" data-step hidden>
+              <legend class="reg__title"><h2 tabindex="-1">Revisa y confirma</h2></legend>
+              <p class="reg__intro">Revisa que todo esté bien antes de enviar.</p>
+
+              <div class="summary" id="regSummary"></div>
+
+              <fieldset class="field" id="pagoField">
+                <legend class="field__label">¿Cómo prefieres pagar?</legend>
+                <div class="pills" id="pagoOptions"></div>
+                <p class="field__error" id="err-pago"></p>
+              </fieldset>
+
+              <details class="terms">
+                <summary>Reglamento y descargo de responsabilidad</summary>
+                <div class="terms__body">
+                  <!-- Texto base: revisar y reemplazar por el reglamento oficial de PaceLab -->
+                  <p>Declaro que me encuentro en condiciones físicas para participar y que lo hago por voluntad propia y bajo mi responsabilidad, antes, durante y después del evento.</p>
+                  <p>Libero a PaceLab Club, a sus patrocinadores y al personal del evento de cualquier reclamo por lesiones, daños o accidentes que pueda sufrir como resultado de mi participación.</p>
+                  <p>Me comprometo a cumplir el reglamento de la carrera y las indicaciones del personal de ruta, de seguridad y médico.</p>
+                </div>
+              </details>
+
+              <div class="checks">
+                <div class="field">
+                  <label class="check"><input type="checkbox" name="terminos" value="Sí" required aria-describedby="err-terminos"><span>He leído y acepto el reglamento y el descargo de responsabilidad.</span></label>
+                  <p class="field__error" id="err-terminos"></p>
+                </div>
+                <div class="field" id="autorizacionField" hidden>
+                  <label class="check"><input type="checkbox" name="autorizacionTutor" value="Sí" aria-describedby="err-autorizacionTutor"><span>Como padre, madre o tutor, autorizo la participación de este menor de edad.</span></label>
+                  <p class="field__error" id="err-autorizacionTutor"></p>
+                </div>
+                <div class="field">
+                  <label class="check"><input type="checkbox" name="imagen" value="Sí" checked><span>Autorizo el uso de mis fotos y videos del evento en las publicaciones de PaceLab.</span></label>
+                </div>
+              </div>
+            </fieldset>
+
+            <p class="reg__alert" id="regAlert" role="alert" hidden></p>
+
+            <div class="reg__nav">
+              <button type="button" class="btn btn--light" id="regBack" hidden>Atrás</button>
+              <button type="button" class="btn btn--primary" id="regNext">Siguiente</button>
+              <button type="submit" class="btn btn--primary" id="regSubmit" hidden>Enviar inscripción</button>
+            </div>
+          </form>
+
+          <!-- Confirmación -->
+          <div class="reg__done" id="regDone" tabindex="-1" hidden>
+            <img id="doneMascot" src="../assets/img/mascota-guepardo-md.webp" alt="" width="478" height="600">
+            <h2 id="doneTitle">¡Listo!</h2>
+            <p id="doneText"></p>
+            <div class="signup__actions">
+              <button type="button" class="btn btn--primary" id="regAnother">Inscribir a otra persona</button>
+              <a href="eventos.html" class="btn btn--light">Ver calendario</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ RESUMEN LATERAL ============ -->
+        <aside class="reg__aside" aria-label="Resumen de tu inscripción">
+          <div class="reg-card">
+            <div class="reg-card__poster"><img id="cardPoster" src="../assets/img/mascotas-grupo.webp" alt="" width="960" height="1280"></div>
+            <div class="reg-card__body">
+              <p class="reg-card__label">Tu inscripción</p>
+              <strong class="reg-card__name" id="cardName">Elige una carrera</strong>
+              <span class="reg-card__meta" id="cardMeta">Temporada 2027</span>
+              <dl>
+                <dt>Distancia</dt><dd id="cardDist">—</dd>
+                <dt>Talla</dt><dd id="cardTalla">—</dd>
+                <dt class="js-price" hidden>Precio</dt><dd class="js-price" id="cardPrice" hidden>—</dd>
+              </dl>
+            </div>
+          </div>
+          <p class="reg__help">¿Tienes dudas? Escríbenos a <a href="mailto:info@pacelabpanama.com">info@pacelabpanama.com</a> o por <a href="inscripcion.html" data-wa-link>WhatsApp</a>.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__grid">
+      <div class="foot__brand">
+        <img src="../assets/img/logo-pacelab-blanco.png" alt="PaceLab Club" width="696" height="160" loading="lazy">
+        <p>Carreras y cronometraje en Panamá.</p>
+        <img class="foot__partner" src="../assets/img/logo-sportline-blanco.png" alt="Sportline" width="899" height="80" loading="lazy">
+      </div>
+      <div>
+        <p class="foot__title">Explora</p>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="eventos.html">Eventos 2027</a></li>
+          <li><a href="informacion.html">Información</a></li>
+          <li><a href="https://fotos.pacelabpanama.com/">Fotos</a></li>
+          <li><a href="inscripcion.html">Inscripción</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot__title">Contacto</p>
+        <ul>
+          <li><a href="mailto:info@pacelabpanama.com">info@pacelabpanama.com</a></li>
+          <li><a href="inscripcion.html" data-wa-link>WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/pacelab.club/" target="_blank" rel="noopener">Instagram @pacelab.club</a></li>
+          <li>Panamá, República de Panamá</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot__bottom">
+      <span>© <span id="year">2026</span> PaceLab Club. Todos los derechos reservados.</span>
+      <a href="#top">Volver arriba</a>
+    </div>
+    <div class="wrap powered"><span>Powered by</span><img src="../assets/img/cinyak-logo-blanco.svg" alt="Cinyak" width="28" height="30" loading="lazy"></div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Navegación móvil">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Inicio</span></a>
+    <a href="eventos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span>Eventos</span></a>
+    <a href="inscripcion.html" aria-current="page" class="tabbar__main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Inscríbete</span></a>
+    <a href="informacion.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span>Info</span></a>
+    <a href="https://fotos.pacelabpanama.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Fotos</span></a>
+  </nav>
+
+  <a class="wa-fab" href="inscripcion.html" data-wa-link aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>
+  </a>
+
+  <script src="../js/datos.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/inscripcion.js" defer></script>
+</body>
+</html>

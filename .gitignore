@@ -1,0 +1,10 @@
+# Herramientas de diseño instaladas localmente (no son parte de la web)
+.claude/
+skills-lock.json
+.taste-skill/
+shots/
+
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
