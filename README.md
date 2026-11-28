@@ -2,6 +2,13 @@
 
 Sitio estático de varias páginas: se abre con doble clic y se sube a cualquier hosting tal cual.
 
+## Ver en línea
+- Comparar propuestas: https://iscinyak.github.io/pacelab-propuestas/propuestas.html
+- Propuesta 1: https://iscinyak.github.io/pacelab-propuestas/
+- Propuesta 2: https://iscinyak.github.io/pacelab-propuestas/propuesta-2/
+
+Publicado con GitHub Pages desde la rama `main`. Cada `git push` actualiza el sitio en uno o dos minutos.
+
 ## Dos propuestas
 Abrir **`propuestas.html`** para ver las dos opciones lado a lado y entrar a cada una.
 
