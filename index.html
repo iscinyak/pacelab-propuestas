@@ -6,6 +6,7 @@
   <title>PaceLab Club | Temporada 2027 de carreras en Panamá</title>
   <meta name="description" content="Seis carreras en Panamá de marzo a octubre de 2027: Potrerillos Trail, Hybrid Race, Night Running, Reto Cerro San Cristóbal, Splash Color Run y Carrera Extrema.">
   <meta name="theme-color" content="#00B0B0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.pacelabpanama.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_PA">
@@ -18,14 +19,59 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>try{if(sessionStorage.getItem("pl-transition")){document.documentElement.classList.add("pt-enter");sessionStorage.removeItem("pl-transition")}}catch(e){}</script>
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("pl-transition")){document.documentElement.classList.add("pt-enter");sessionStorage.removeItem("pl-transition")}}catch(e){}</script>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="preload" as="image" href="assets/img/mascotas-grupo.webp">
   <script type="application/ld+json">
-  { "@context": "https://schema.org", "@type": "SportsOrganization", "name": "PaceLab Club", "url": "https://www.pacelabpanama.com/", "email": "info@pacelabpanama.com", "sport": "Running", "address": { "@type": "PostalAddress", "addressCountry": "PA" } }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SportsOrganization",
+      "@id": "https://www.pacelabpanama.com/#organizacion",
+      "name": "PaceLab Club",
+      "alternateName": "PaceLab Panamá",
+      "url": "https://www.pacelabpanama.com/",
+      "logo": "https://www.pacelabpanama.com/assets/img/logo-pacelab-navy.png",
+      "image": "https://www.pacelabpanama.com/og-image.jpg",
+      "description": "Equipo panameño que organiza y cronometra carreras de running. Temporada 2027 de seis carreras junto a Sportline.",
+      "email": "info@pacelabpanama.com",
+      "sport": "Running",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Panamá"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "PA"
+      },
+      "sameAs": [
+        "https://www.instagram.com/pacelab.club/",
+        "https://fotos.pacelabpanama.com/"
+      ],
+      "knowsAbout": [
+        "carreras de running",
+        "trail running",
+        "cronometraje electrónico",
+        "organización de eventos deportivos"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.pacelabpanama.com/#web",
+      "url": "https://www.pacelabpanama.com/",
+      "name": "PaceLab Club",
+      "inLanguage": "es-PA",
+      "publisher": {
+        "@id": "https://www.pacelabpanama.com/#organizacion"
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -100,7 +146,14 @@
           </a>
         </div>
         <!-- Se llena desde js/main.js (CARRERAS) con las 3 siguientes -->
-        <div class="races" data-races="upcoming" data-limit="3"></div>
+        <div class="races" data-races="upcoming" data-limit="3">
+          <!-- Lista legible sin JavaScript (buscadores e IAs); el script la reemplaza por las tarjetas -->
+          <ul class="races-static">
+          <li><a href="eventos.html#potrerillos-trail"><strong>Potrerillos Trail</strong>: domingo 7 de marzo de 2027 · 5K y 10K · Summer Circuit</a></li>
+          <li><a href="eventos.html#hybrid-race"><strong>Hybrid Race</strong>: domingo 25 de abril de 2027 · 5K · Hybrid Race</a></li>
+          <li><a href="eventos.html#night-running"><strong>Night Running</strong>: sábado 22 de mayo de 2027 · 5K · Summer Circuit</a></li>
+          </ul>
+        </div>
       </div>
     </section>
 

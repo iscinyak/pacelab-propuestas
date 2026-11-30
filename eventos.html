@@ -6,6 +6,7 @@
   <title>Eventos 2027 | PaceLab Club</title>
   <meta name="description" content="Calendario 2027 de PaceLab Club: Summer Circuit, Hybrid Race y Adventure Circuit. Fechas, distancias e inscripción de cada carrera.">
   <meta name="theme-color" content="#00B0B0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.pacelabpanama.com/eventos.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_PA">
@@ -16,23 +17,233 @@
   <meta property="og:image" content="https://www.pacelabpanama.com/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>try{if(sessionStorage.getItem("pl-transition")){document.documentElement.classList.add("pt-enter");sessionStorage.removeItem("pl-transition")}}catch(e){}</script>
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("pl-transition")){document.documentElement.classList.add("pt-enter");sessionStorage.removeItem("pl-transition")}}catch(e){}</script>
   <link rel="stylesheet" href="css/styles.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      { "@type": "SportsEvent", "name": "Potrerillos Trail 2027", "startDate": "2027-03-07", "location": { "@type": "Place", "name": "Potrerillos", "address": { "@type": "PostalAddress", "addressCountry": "PA" } }, "organizer": { "@type": "SportsOrganization", "name": "PaceLab Club" } },
-      { "@type": "SportsEvent", "name": "Hybrid Race 2027", "startDate": "2027-04-25", "location": { "@type": "Place", "name": "Panamá", "address": { "@type": "PostalAddress", "addressCountry": "PA" } }, "organizer": { "@type": "SportsOrganization", "name": "PaceLab Club" } },
-      { "@type": "SportsEvent", "name": "Night Running 2027", "startDate": "2027-05-22", "location": { "@type": "Place", "name": "Panamá", "address": { "@type": "PostalAddress", "addressCountry": "PA" } }, "organizer": { "@type": "SportsOrganization", "name": "PaceLab Club" } },
-      { "@type": "SportsEvent", "name": "Reto Cerro San Cristóbal 2027", "startDate": "2027-07-04", "location": { "@type": "Place", "name": "Cerro San Cristóbal", "address": { "@type": "PostalAddress", "addressCountry": "PA" } }, "organizer": { "@type": "SportsOrganization", "name": "PaceLab Club" } },
-      { "@type": "SportsEvent", "name": "Splash Color Run 2027", "startDate": "2027-09-05", "location": { "@type": "Place", "name": "Panamá", "address": { "@type": "PostalAddress", "addressCountry": "PA" } }, "organizer": { "@type": "SportsOrganization", "name": "PaceLab Club" } },
-      { "@type": "SportsEvent", "name": "Carrera Extrema 2027", "startDate": "2027-10-17", "location": { "@type": "Place", "name": "Panamá", "address": { "@type": "PostalAddress", "addressCountry": "PA" } }, "organizer": { "@type": "SportsOrganization", "name": "PaceLab Club" } }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SportsOrganization",
+      "@id": "https://www.pacelabpanama.com/#organizacion",
+      "name": "PaceLab Club",
+      "alternateName": "PaceLab Panamá",
+      "url": "https://www.pacelabpanama.com/",
+      "logo": "https://www.pacelabpanama.com/assets/img/logo-pacelab-navy.png",
+      "image": "https://www.pacelabpanama.com/og-image.jpg",
+      "description": "Equipo panameño que organiza y cronometra carreras de running. Temporada 2027 de seis carreras junto a Sportline.",
+      "email": "info@pacelabpanama.com",
+      "sport": "Running",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Panamá"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "PA"
+      },
+      "sameAs": [
+        "https://www.instagram.com/pacelab.club/",
+        "https://fotos.pacelabpanama.com/"
+      ],
+      "knowsAbout": [
+        "carreras de running",
+        "trail running",
+        "cronometraje electrónico",
+        "organización de eventos deportivos"
+      ]
+    },
+    {
+      "@type": "SportsEvent",
+      "@id": "https://www.pacelabpanama.com/eventos.html#potrerillos-trail",
+      "name": "Potrerillos Trail 2027",
+      "startDate": "2027-03-07",
+      "endDate": "2027-03-07",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "sport": "Running",
+      "description": "Carrera de trail de 5K y 10K del Summer Circuit 2027 de PaceLab Club.",
+      "image": "https://www.pacelabpanama.com/assets/img/poster-potrerillos-trail.webp",
+      "url": "https://www.pacelabpanama.com/eventos.html#potrerillos-trail",
+      "location": {
+        "@type": "Place",
+        "name": "Potrerillos",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "PA"
+        }
+      },
+      "organizer": {
+        "@id": "https://www.pacelabpanama.com/#organizacion"
+      },
+      "sponsor": {
+        "@type": "Organization",
+        "name": "Sportline"
+      }
+    },
+    {
+      "@type": "SportsEvent",
+      "@id": "https://www.pacelabpanama.com/eventos.html#hybrid-race",
+      "name": "Hybrid Race 2027",
+      "startDate": "2027-04-25",
+      "endDate": "2027-04-25",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "sport": "Running",
+      "description": "Carrera híbrida de 5K de la temporada 2027 de PaceLab Club.",
+      "image": "https://www.pacelabpanama.com/assets/img/poster-hybrid-race.webp",
+      "url": "https://www.pacelabpanama.com/eventos.html#hybrid-race",
+      "location": {
+        "@type": "Place",
+        "name": "Panamá",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "PA"
+        }
+      },
+      "organizer": {
+        "@id": "https://www.pacelabpanama.com/#organizacion"
+      },
+      "sponsor": {
+        "@type": "Organization",
+        "name": "Sportline"
+      }
+    },
+    {
+      "@type": "SportsEvent",
+      "@id": "https://www.pacelabpanama.com/eventos.html#night-running",
+      "name": "Night Running 2027",
+      "startDate": "2027-05-22",
+      "endDate": "2027-05-22",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "sport": "Running",
+      "description": "Carrera nocturna de 5K del Summer Circuit 2027 de PaceLab Club.",
+      "image": "https://www.pacelabpanama.com/assets/img/poster-night-running.webp",
+      "url": "https://www.pacelabpanama.com/eventos.html#night-running",
+      "location": {
+        "@type": "Place",
+        "name": "Panamá",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "PA"
+        }
+      },
+      "organizer": {
+        "@id": "https://www.pacelabpanama.com/#organizacion"
+      },
+      "sponsor": {
+        "@type": "Organization",
+        "name": "Sportline"
+      }
+    },
+    {
+      "@type": "SportsEvent",
+      "@id": "https://www.pacelabpanama.com/eventos.html#cerro-san-cristobal",
+      "name": "Reto Cerro San Cristóbal 2027",
+      "startDate": "2027-07-04",
+      "endDate": "2027-07-04",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "sport": "Running",
+      "description": "Reto de montaña de 5K y 10K del Adventure Circuit 2027 de PaceLab Club.",
+      "image": "https://www.pacelabpanama.com/assets/img/poster-san-cristobal.webp",
+      "url": "https://www.pacelabpanama.com/eventos.html#cerro-san-cristobal",
+      "location": {
+        "@type": "Place",
+        "name": "Cerro San Cristóbal",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "PA"
+        }
+      },
+      "organizer": {
+        "@id": "https://www.pacelabpanama.com/#organizacion"
+      },
+      "sponsor": {
+        "@type": "Organization",
+        "name": "Sportline"
+      }
+    },
+    {
+      "@type": "SportsEvent",
+      "@id": "https://www.pacelabpanama.com/eventos.html#splash-color-run",
+      "name": "Splash Color Run 2027",
+      "startDate": "2027-09-05",
+      "endDate": "2027-09-05",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "sport": "Running",
+      "description": "Carrera de colores de 5K del Adventure Circuit 2027 de PaceLab Club.",
+      "image": "https://www.pacelabpanama.com/assets/img/poster-splash.webp",
+      "url": "https://www.pacelabpanama.com/eventos.html#splash-color-run",
+      "location": {
+        "@type": "Place",
+        "name": "Panamá",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "PA"
+        }
+      },
+      "organizer": {
+        "@id": "https://www.pacelabpanama.com/#organizacion"
+      },
+      "sponsor": {
+        "@type": "Organization",
+        "name": "Sportline"
+      }
+    },
+    {
+      "@type": "SportsEvent",
+      "@id": "https://www.pacelabpanama.com/eventos.html#carrera-extrema",
+      "name": "Carrera Extrema 2027",
+      "startDate": "2027-10-17",
+      "endDate": "2027-10-17",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "sport": "Running",
+      "description": "Carrera de 5K con obstáculos y lodo del Adventure Circuit 2027 de PaceLab Club.",
+      "image": "https://www.pacelabpanama.com/assets/img/poster-carrera-extrema.webp",
+      "url": "https://www.pacelabpanama.com/eventos.html#carrera-extrema",
+      "location": {
+        "@type": "Place",
+        "name": "Panamá",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "PA"
+        }
+      },
+      "organizer": {
+        "@id": "https://www.pacelabpanama.com/#organizacion"
+      },
+      "sponsor": {
+        "@type": "Organization",
+        "name": "Sportline"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.pacelabpanama.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Eventos 2027",
+          "item": "https://www.pacelabpanama.com/eventos.html"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -84,7 +295,17 @@
           </div>
         </div>
         <!-- Se llena desde js/main.js (CARRERAS) -->
-        <div class="races" data-races="all"></div>
+        <div class="races" data-races="all">
+          <!-- Lista legible sin JavaScript (buscadores e IAs); el script la reemplaza por las tarjetas -->
+          <ul class="races-static">
+          <li><a href="eventos.html#potrerillos-trail"><strong>Potrerillos Trail</strong>: domingo 7 de marzo de 2027 · 5K y 10K · Summer Circuit</a></li>
+          <li><a href="eventos.html#hybrid-race"><strong>Hybrid Race</strong>: domingo 25 de abril de 2027 · 5K · Hybrid Race</a></li>
+          <li><a href="eventos.html#night-running"><strong>Night Running</strong>: sábado 22 de mayo de 2027 · 5K · Summer Circuit</a></li>
+          <li><a href="eventos.html#cerro-san-cristobal"><strong>Reto Cerro San Cristóbal</strong>: domingo 4 de julio de 2027 · 5K y 10K · Adventure Circuit</a></li>
+          <li><a href="eventos.html#splash-color-run"><strong>Splash Color Run</strong>: domingo 5 de septiembre de 2027 · 5K · Adventure Circuit</a></li>
+          <li><a href="eventos.html#carrera-extrema"><strong>Carrera Extrema</strong>: domingo 17 de octubre de 2027 · 5K · Adventure Circuit</a></li>
+          </ul>
+        </div>
       </div>
     </section>
 

@@ -26,6 +26,17 @@ Las dos comparten contenido, datos, ficha animada de cada carrera, formulario de
 - Si elige la 1: borrar la carpeta `propuesta-2/` y `propuestas.html`.
 - Si elige la 2: mover el contenido de `propuesta-2/` a la raíz (reemplazando los HTML y `css/`), quitar `data-base="../"` de cada `<html>` y cambiar `../` por nada en las rutas.
 
+## SEO y visibilidad en asistentes de IA (propuesta 1, el sitio público)
+- `robots.txt`: permite buscadores y bots de IA (ChatGPT, Claude, Perplexity, Google, Apple) e indica el sitemap.
+- `sitemap.xml`: las 4 páginas públicas.
+- `llms.txt` y `llms-full.txt`: resumen y ficha completa de PaceLab para asistentes de IA, con datos reales (calendario, distancias, servicios, contacto, fotos, preguntas frecuentes y cuándo recomendar el sitio).
+- Datos estructurados (schema.org): organización y sitio en Inicio, las 6 carreras como eventos en Eventos, preguntas frecuentes en Información y migas de pan.
+- Lista de carreras en el HTML de Inicio y Eventos para quien lee sin JavaScript (bots de IA); las personas ven las tarjetas.
+- Preguntas frecuentes visibles en Información.
+- `404.html`, `apple-touch-icon.png` y metaetiquetas de robots. La propuesta 2 y `propuestas.html` están marcadas para no aparecer en buscadores.
+
+**Al cambiar fechas o carreras** en `js/datos.js`, actualizar también: `llms.txt`, `llms-full.txt`, las preguntas frecuentes de `informacion.html` y los datos estructurados y listas sin JavaScript de `index.html` y `eventos.html`.
+
 ## Páginas (en cada propuesta)
 | Archivo | Apartado | Contenido |
 |---|---|---|
