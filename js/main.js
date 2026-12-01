@@ -309,6 +309,14 @@
             <h3>Incluye</h3>
             <ul></ul>
           </div>
+          <div class="race-modal__estaciones" hidden>
+            <h3>Las 8 estaciones</h3>
+            <ol></ol>
+          </div>
+          <div class="race-modal__kit" hidden>
+            <h3>Tu kit</h3>
+            <ul></ul>
+          </div>
           <div class="race-modal__actions">
             <div class="race-modal__cta-wrap"></div>
             <img class="race-modal__mascot" alt="">
@@ -352,6 +360,16 @@
     $('.race-modal__facts', modal).innerHTML = [['Lugar', info.lugar], ['Salida', info.salida], ['Entrega de kits', info.kits]]
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
     $('.race-modal__incluye ul', modal).innerHTML = info.incluye.map((t) => `<li>${esc(t)}</li>`).join('');
+
+    const est = $('.race-modal__estaciones', modal);
+    est.hidden = !(c.estaciones && c.estaciones.length);
+    $('ol', est).innerHTML = (c.estaciones || []).map((s, i) => `
+      <li><span class="est__num">${pad(i + 1)}</span><img src="${BASE}${s.icono}" alt="" width="48" height="48" loading="lazy"><span class="est__txt"><strong>${esc(s.nombre)}</strong><span>${esc(s.meta)}</span></span></li>`).join('');
+
+    const kit = $('.race-modal__kit', modal);
+    kit.hidden = !(c.kit && c.kit.length);
+    $('ul', kit).innerHTML = (c.kit || []).map((k) => `
+      <li><img src="${BASE}${k.img}" alt="${esc(k.label)} de ${esc(c.nombre)}" loading="lazy"><span>${esc(k.label)}</span></li>`).join('');
     $('.race-modal__cta-wrap', modal).innerHTML = c.past
       ? '<span class="btn btn--block is-disabled" aria-disabled="true">Carrera finalizada</span>'
       : `<a class="btn btn--primary race-modal__cta" href="${signupHref(c)}">Inscribirme en ${esc(c.nombre)}</a>`;

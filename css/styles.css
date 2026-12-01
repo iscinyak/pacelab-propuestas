@@ -1055,6 +1055,49 @@ html.pt-enter::after {
 .faq__item p { margin: 0 0 20px; max-width: 62ch; color: var(--muted); }
 @media (max-width: 900px) { .faq__grid { grid-template-columns: 1fr; } }
 
+/* ---------- Ficha: estaciones de la Hybrid Race y kit ---------- */
+.race-modal__estaciones h3, .race-modal__kit h3 { margin-bottom: 10px; font-size: 1.15rem; }
+.race-modal__estaciones ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.race-modal__estaciones li { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px 10px 6px 6px; border-radius: 12px; background: var(--est-bg); }
+.race-modal__estaciones img { flex: none; width: 40px; height: 40px; padding: 5px; border-radius: 9px; object-fit: contain; background: var(--est-icon-bg); }
+.est__num { flex: none; min-width: 22px; font-size: .78rem; font-weight: 700; color: var(--race-color); }
+.est__txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.est__txt strong { font-size: .88rem; font-weight: 600; line-height: 1.15; }
+.est__txt span { font-size: .8rem; color: var(--muted); }
+.race-modal__kit ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.race-modal__kit li { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 14px; background: var(--est-bg); }
+.race-modal__kit img { height: 104px; width: auto; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .25)); transition: transform .4s var(--ease-spring); }
+.race-modal__kit span { font-size: .8rem; font-weight: 600; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .race-modal__kit li:hover img { transform: translateY(-4px) rotate(-3deg); } }
+@media (max-width: 760px) { .race-modal__estaciones ol { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Medalla rompecabezas ---------- */
+img.puzzle { width: 100%; max-width: 520px; margin-inline: auto; border-radius: 0; box-shadow: none; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .28)); animation: puzzle-float 6s ease-in-out infinite; }
+@keyframes puzzle-float { 50% { transform: translateY(-10px) rotate(1.5deg); } }
+
+/* ---------- Patrocinio ---------- */
+.sponsor__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.sponsor h2 { margin-bottom: 18px; }
+.sponsor__list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; }
+.sponsor__list li { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; }
+.sponsor__list li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: .45em; border-radius: 50%; background: var(--grad-x); }
+.sponsor__plans { margin: 24px 0 0; color: var(--muted); }
+.sponsor__plans strong { color: var(--sponsor-strong); }
+.sponsor__contact { display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: var(--r-lg); background: var(--sponsor-card); }
+.sponsor__label { margin: 0 0 4px; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.sponsor__phone { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); transition: border-color .2s ease, transform .2s var(--ease-out); }
+.sponsor__phone:hover { border-color: var(--sponsor-strong); transform: translateY(-2px); }
+.sponsor__phone svg { flex: none; width: 22px; height: 22px; color: var(--sponsor-icon); }
+.sponsor__phone > span { display: flex; flex-direction: column; line-height: 1.25; }
+.sponsor__phone strong { font-weight: 700; }
+.sponsor__phone span span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sponsor__contact .btn { margin-top: 6px; white-space: normal; text-align: center; }
+@media (max-width: 900px) { .sponsor__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .sponsor__list { grid-template-columns: minmax(0, 1fr); } }
+:root { --est-bg: var(--sand); --est-icon-bg: var(--ink); --sponsor-card: var(--surface); --sponsor-strong: var(--ink); --sponsor-icon: var(--teal-ink); }
+.sponsor__contact { box-shadow: var(--shadow); }
+.sponsor { background: var(--bg); }
+
 /* ---------- Powered by ---------- */
 .powered {
   display: flex; align-items: center; justify-content: center; gap: 10px;

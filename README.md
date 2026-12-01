@@ -3,11 +3,21 @@
 Sitio estático de varias páginas: se abre con doble clic y se sube a cualquier hosting tal cual.
 
 ## Ver en línea
-- Comparar propuestas: https://iscinyak.github.io/pacelab-propuestas/propuestas.html
-- Propuesta 1: https://iscinyak.github.io/pacelab-propuestas/
-- Propuesta 2: https://iscinyak.github.io/pacelab-propuestas/propuesta-2/
+- Sitio oficial (propuesta 1): https://www.pacelabpanama.com/
+- Propuesta 2: https://www.pacelabpanama.com/propuesta-2/
+- Comparar propuestas: https://www.pacelabpanama.com/propuestas.html
 
-Publicado con GitHub Pages desde la rama `main`. Cada `git push` actualiza el sitio en uno o dos minutos.
+Publicado con GitHub Pages desde la rama `main` del repositorio `iscinyak/pacelab-propuestas`. Cada `git push` actualiza el sitio en uno o dos minutos. El archivo `CNAME` guarda el dominio: no borrarlo.
+
+## Dominio (Cloudflare, cuenta Castilloharry)
+| Registro | Tipo | Valor | Proxy |
+|---|---|---|---|
+| `www` | CNAME | `iscinyak.github.io` | DNS only (nube gris) |
+| `@` (raíz) | A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` | DNS only (nube gris) |
+| `fotos` | CNAME | `iscinyak.github.io` | Proxied (sin cambios) |
+| `running` | A | `204.12.245.192` | Proxied (sin cambios, servidor anterior) |
+
+`www` y la raíz deben quedar en "DNS only" para que GitHub renueve solo el certificado HTTPS. `pacelabpanama.com` redirige a `https://www.pacelabpanama.com/`.
 
 ## Dos propuestas
 Abrir **`propuestas.html`** para ver las dos opciones lado a lado y entrar a cada una.
@@ -34,6 +44,8 @@ Las dos comparten contenido, datos, ficha animada de cada carrera, formulario de
 - Lista de carreras en el HTML de Inicio y Eventos para quien lee sin JavaScript (bots de IA); las personas ven las tarjetas.
 - Preguntas frecuentes visibles en Información.
 - `404.html`, `apple-touch-icon.png` y metaetiquetas de robots. La propuesta 2 y `propuestas.html` están marcadas para no aparecer en buscadores.
+
+**Contenido tomado de los PDF del cliente** ("Propuesta PaceLab 2027" y "Propuesta Hybrid Race"): sede en Chiriquí, descripciones de cada carrera, lugares confirmados (Potrerillos; Salón Don Ramón, Feria de David; Cerro San Cristóbal, David), las 8 estaciones de la Hybrid Race (organizan PaceLab y BlackBox), camisetas y medallas de cada carrera, la medalla rompecabezas y la sección de patrocinio con los contactos comerciales (sin montos). Donde el PDF contradice el calendario 2027 (fecha de Potrerillos, distancia de la Hybrid Race, nombre "Run Color"), manda el calendario.
 
 **Al cambiar fechas o carreras** en `js/datos.js`, actualizar también: `llms.txt`, `llms-full.txt`, las preguntas frecuentes de `informacion.html` y los datos estructurados y listas sin JavaScript de `index.html` y `eventos.html`.
 

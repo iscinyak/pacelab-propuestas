@@ -12,7 +12,7 @@
   <meta property="og:locale" content="es_PA">
   <meta property="og:site_name" content="PaceLab Club">
   <meta property="og:title" content="Calendario 2027 | PaceLab Club">
-  <meta property="og:description" content="Seis carreras en Panamá, de marzo a octubre de 2027.">
+  <meta property="og:description" content="Seis carreras en Chiriquí, Panamá, de marzo a octubre de 2027.">
   <meta property="og:url" content="https://www.pacelabpanama.com/eventos.html">
   <meta property="og:image" content="https://www.pacelabpanama.com/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -31,21 +31,50 @@
       "@type": "SportsOrganization",
       "@id": "https://www.pacelabpanama.com/#organizacion",
       "name": "PaceLab Club",
-      "alternateName": "PaceLab Panamá",
+      "alternateName": [
+        "PACELAB Training Club",
+        "PaceLab Panamá"
+      ],
       "url": "https://www.pacelabpanama.com/",
       "logo": "https://www.pacelabpanama.com/assets/img/logo-pacelab-navy.png",
       "image": "https://www.pacelabpanama.com/og-image.jpg",
-      "description": "Equipo panameño que organiza y cronometra carreras de running. Temporada 2027 de seis carreras junto a Sportline.",
+      "description": "Equipo panameño que organiza y cronometra carreras. Presenta el Circuito PaceLab 2027: seis carreras en Chiriquí junto a Sportline.",
       "email": "info@pacelabpanama.com",
       "sport": "Running",
       "areaServed": {
-        "@type": "Country",
-        "name": "Panamá"
+        "@type": "AdministrativeArea",
+        "name": "Chiriquí, Panamá"
       },
       "address": {
         "@type": "PostalAddress",
+        "addressRegion": "Chiriquí",
         "addressCountry": "PA"
       },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "name": "José Corella",
+          "telephone": "+507-6409-7762",
+          "areaServed": "PA",
+          "availableLanguage": "es"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "name": "José Saavedra",
+          "telephone": "+507-6673-3514",
+          "areaServed": "PA",
+          "availableLanguage": "es"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "info@pacelabpanama.com",
+          "areaServed": "PA",
+          "availableLanguage": "es"
+        }
+      ],
       "sameAs": [
         "https://www.instagram.com/pacelab.club/",
         "https://fotos.pacelabpanama.com/"
@@ -66,7 +95,7 @@
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "sport": "Running",
-      "description": "Carrera de trail de 5K y 10K del Summer Circuit 2027 de PaceLab Club.",
+      "description": "Experiencia de trail running en los senderos y paisajes naturales de Potrerillos, Chiriquí. Distancias de 5K y 10K.",
       "image": "https://www.pacelabpanama.com/assets/img/poster-potrerillos-trail.webp",
       "url": "https://www.pacelabpanama.com/eventos.html#potrerillos-trail",
       "location": {
@@ -74,15 +103,23 @@
         "name": "Potrerillos",
         "address": {
           "@type": "PostalAddress",
-          "addressCountry": "PA"
+          "addressRegion": "Chiriquí",
+          "addressCountry": "PA",
+          "addressLocality": "Potrerillos"
         }
       },
-      "organizer": {
-        "@id": "https://www.pacelabpanama.com/#organizacion"
-      },
+      "organizer": [
+        {
+          "@id": "https://www.pacelabpanama.com/#organizacion"
+        }
+      ],
       "sponsor": {
         "@type": "Organization",
         "name": "Sportline"
+      },
+      "superEvent": {
+        "@type": "EventSeries",
+        "name": "Circuito PaceLab 2027"
       }
     },
     {
@@ -94,23 +131,35 @@
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "sport": "Running",
-      "description": "Carrera híbrida de 5K de la temporada 2027 de PaceLab Club.",
+      "description": "Carrera de 5K que combina tramos de carrera con 8 estaciones funcionales de fuerza y resistencia. Organizan PaceLab y BlackBox.",
       "image": "https://www.pacelabpanama.com/assets/img/poster-hybrid-race.webp",
       "url": "https://www.pacelabpanama.com/eventos.html#hybrid-race",
       "location": {
         "@type": "Place",
-        "name": "Panamá",
+        "name": "Salón Don Ramón, Feria de David",
         "address": {
           "@type": "PostalAddress",
-          "addressCountry": "PA"
+          "addressRegion": "Chiriquí",
+          "addressCountry": "PA",
+          "addressLocality": "David"
         }
       },
-      "organizer": {
-        "@id": "https://www.pacelabpanama.com/#organizacion"
-      },
+      "organizer": [
+        {
+          "@id": "https://www.pacelabpanama.com/#organizacion"
+        },
+        {
+          "@type": "Organization",
+          "name": "BlackBox"
+        }
+      ],
       "sponsor": {
         "@type": "Organization",
         "name": "Sportline"
+      },
+      "superEvent": {
+        "@type": "EventSeries",
+        "name": "Circuito PaceLab 2027"
       }
     },
     {
@@ -122,23 +171,30 @@
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "sport": "Running",
-      "description": "Carrera nocturna de 5K del Summer Circuit 2027 de PaceLab Club.",
+      "description": "Carrera nocturna de 5K que combina deporte, iluminación, música y ambiente nocturno.",
       "image": "https://www.pacelabpanama.com/assets/img/poster-night-running.webp",
       "url": "https://www.pacelabpanama.com/eventos.html#night-running",
       "location": {
         "@type": "Place",
-        "name": "Panamá",
+        "name": "Chiriquí",
         "address": {
           "@type": "PostalAddress",
+          "addressRegion": "Chiriquí",
           "addressCountry": "PA"
         }
       },
-      "organizer": {
-        "@id": "https://www.pacelabpanama.com/#organizacion"
-      },
+      "organizer": [
+        {
+          "@id": "https://www.pacelabpanama.com/#organizacion"
+        }
+      ],
       "sponsor": {
         "@type": "Organization",
         "name": "Sportline"
+      },
+      "superEvent": {
+        "@type": "EventSeries",
+        "name": "Circuito PaceLab 2027"
       }
     },
     {
@@ -150,7 +206,7 @@
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "sport": "Running",
-      "description": "Reto de montaña de 5K y 10K del Adventure Circuit 2027 de PaceLab Club.",
+      "description": "Reto de montaña de 5K y 10K en el Cerro San Cristóbal de David, Chiriquí.",
       "image": "https://www.pacelabpanama.com/assets/img/poster-san-cristobal.webp",
       "url": "https://www.pacelabpanama.com/eventos.html#cerro-san-cristobal",
       "location": {
@@ -158,15 +214,23 @@
         "name": "Cerro San Cristóbal",
         "address": {
           "@type": "PostalAddress",
-          "addressCountry": "PA"
+          "addressRegion": "Chiriquí",
+          "addressCountry": "PA",
+          "addressLocality": "David"
         }
       },
-      "organizer": {
-        "@id": "https://www.pacelabpanama.com/#organizacion"
-      },
+      "organizer": [
+        {
+          "@id": "https://www.pacelabpanama.com/#organizacion"
+        }
+      ],
       "sponsor": {
         "@type": "Organization",
         "name": "Sportline"
+      },
+      "superEvent": {
+        "@type": "EventSeries",
+        "name": "Circuito PaceLab 2027"
       }
     },
     {
@@ -178,23 +242,30 @@
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "sport": "Running",
-      "description": "Carrera de colores de 5K del Adventure Circuit 2027 de PaceLab Club.",
+      "description": "Carrera de colores de 5K para disfrutar con amigos, familia y comunidad.",
       "image": "https://www.pacelabpanama.com/assets/img/poster-splash.webp",
       "url": "https://www.pacelabpanama.com/eventos.html#splash-color-run",
       "location": {
         "@type": "Place",
-        "name": "Panamá",
+        "name": "Chiriquí",
         "address": {
           "@type": "PostalAddress",
+          "addressRegion": "Chiriquí",
           "addressCountry": "PA"
         }
       },
-      "organizer": {
-        "@id": "https://www.pacelabpanama.com/#organizacion"
-      },
+      "organizer": [
+        {
+          "@id": "https://www.pacelabpanama.com/#organizacion"
+        }
+      ],
       "sponsor": {
         "@type": "Organization",
         "name": "Sportline"
+      },
+      "superEvent": {
+        "@type": "EventSeries",
+        "name": "Circuito PaceLab 2027"
       }
     },
     {
@@ -206,23 +277,30 @@
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "sport": "Running",
-      "description": "Carrera de 5K con obstáculos y lodo del Adventure Circuit 2027 de PaceLab Club.",
+      "description": "Carrera de 5K con obstáculos, lodo y desafíos físicos de agilidad, fuerza y perseverancia.",
       "image": "https://www.pacelabpanama.com/assets/img/poster-carrera-extrema.webp",
       "url": "https://www.pacelabpanama.com/eventos.html#carrera-extrema",
       "location": {
         "@type": "Place",
-        "name": "Panamá",
+        "name": "Chiriquí",
         "address": {
           "@type": "PostalAddress",
+          "addressRegion": "Chiriquí",
           "addressCountry": "PA"
         }
       },
-      "organizer": {
-        "@id": "https://www.pacelabpanama.com/#organizacion"
-      },
+      "organizer": [
+        {
+          "@id": "https://www.pacelabpanama.com/#organizacion"
+        }
+      ],
       "sponsor": {
         "@type": "Organization",
         "name": "Sportline"
+      },
+      "superEvent": {
+        "@type": "EventSeries",
+        "name": "Circuito PaceLab 2027"
       }
     },
     {
@@ -343,7 +421,7 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <img src="assets/img/logo-pacelab-blanco.png" alt="PaceLab Club" width="696" height="160" loading="lazy">
-          <p>Carreras y cronometraje en Panamá.</p>
+          <p>Carreras y cronometraje en Chiriquí, Panamá.</p>
           <img class="footer__partner" src="assets/img/logo-sportline-blanco.png" alt="Sportline" width="899" height="80" loading="lazy">
         </div>
         <div>
@@ -362,7 +440,7 @@
             <li><a href="mailto:info@pacelabpanama.com">info@pacelabpanama.com</a></li>
             <li><a href="inscripcion.html" data-wa-link>WhatsApp</a></li>
             <li><a href="https://www.instagram.com/pacelab.club/" target="_blank" rel="noopener">Instagram @pacelab.club</a></li>
-            <li>Panamá, República de Panamá</li>
+            <li>Chiriquí, República de Panamá</li>
           </ul>
         </div>
       </div>
