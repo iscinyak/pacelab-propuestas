@@ -22,12 +22,12 @@ PaceLab Club (PACELAB Training Club) es un equipo panameño que organiza y crono
 
 ## Circuito PaceLab 2027
 
-Seis carreras en Chiriquí, de marzo a octubre, en tres formatos. Todas tienen 5K; Potrerillos Trail y el Reto Cerro San Cristóbal también tienen 10K.
+Seis carreras en Chiriquí, de marzo a octubre, en tres formatos. Potrerillos Trail y el Reto Cerro San Cristóbal tienen 5K y 10K; Night Running, Splash Color Run y Carrera Extrema, 5K; y la Hybrid Race, 4K con 8 estaciones funcionales.
 
 | Fecha | Carrera | Distancias | Circuito | Tipo | Lugar | Mascota |
 |---|---|---|---|---|---|---|
 | Domingo 7 de marzo de 2027 | Potrerillos Trail | 5K y 10K | Summer Circuit | Trail running | Potrerillos, Chiriquí | Guepardo |
-| Domingo 25 de abril de 2027 | Hybrid Race | 5K + 8 estaciones funcionales | Hybrid Race | Fitness híbrido | Salón Don Ramón, Feria de David | — |
+| Domingo 25 de abril de 2027 | Hybrid Race | 4K + 8 estaciones funcionales, en parejas | Hybrid Race | Fitness híbrido | Salón Don Ramón, Feria de David | — |
 | Sábado 22 de mayo de 2027 | Night Running | 5K | Summer Circuit | Carrera nocturna | Chiriquí | Búho |
 | Domingo 4 de julio de 2027 | Reto Cerro San Cristóbal | 5K y 10K | Adventure Circuit | Reto de montaña | Cerro San Cristóbal, David | Perezoso |
 | Domingo 5 de septiembre de 2027 | Splash Color Run | 5K | Adventure Circuit | Carrera de colores | Chiriquí | Tiburón |
@@ -36,7 +36,7 @@ Seis carreras en Chiriquí, de marzo a octubre, en tres formatos. Todas tienen 5
 Descripción de cada carrera:
 
 - **Potrerillos Trail:** trail running en los senderos y paisajes naturales de Potrerillos, para quienes disfrutan la aventura, la naturaleza y el reto de correr fuera del asfalto.
-- **Hybrid Race:** combina carrera y 8 estaciones funcionales de fuerza y resistencia. Estaciones: row (1.000 m), sled push/pull (64 m), sandbag lunges (80 m), farmers carry (100 m), burpee broad jump (80 m), DB box step overs (40 rep.), DB ground to overhead (40 rep.) y wall balls (100 rep.). Organizan PaceLab y BlackBox.
+- **Hybrid Race:** combina carrera y 8 estaciones funcionales de fuerza y resistencia. Estaciones: row (1.000 m), sled push/pull (64 m), sandbag lunges (80 m), farmers carry (100 m), burpee broad jump (80 m), DB box step overs (40 rep.), DB ground to overhead (40 rep.) y wall balls (100 rep.). Se compite en parejas, en 3 categorías: 2 mujeres, 2 hombres o mixta (1 hombre y 1 mujer). Organizan PaceLab y BlackBox.
 - **Night Running:** carrera al caer la noche que combina deporte, iluminación, música y ambiente nocturno.
 - **Reto Cerro San Cristóbal:** reto de montaña que pone a prueba la resistencia y el espíritu aventurero, con los paisajes naturales de la región.
 - **Splash Color Run:** carrera recreativa con explosiones de color para disfrutar con amigos, familia y comunidad.

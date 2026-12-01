@@ -1016,6 +1016,10 @@ html.pt-enter::after {
 .race-modal__kit img { height: 104px; width: auto; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .25)); transition: transform .4s var(--ease-spring); }
 .race-modal__kit span { font-size: .8rem; font-weight: 600; color: var(--muted); }
 @media (hover: hover) and (pointer: fine) { .race-modal__kit li:hover img { transform: translateY(-4px) rotate(-3deg); } }
+.race-modal__kit.is-cats ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.race-modal__kit li.cat { flex-direction: row; justify-content: center; padding: 12px 10px; text-align: center; border: 1.5px solid var(--race-color); }
+.race-modal__kit li.cat strong { font-size: .9rem; font-weight: 700; line-height: 1.2; }
+@media (max-width: 760px) { .race-modal__kit.is-cats ul { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .race-modal__estaciones ol { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Medalla rompecabezas ---------- */

@@ -10,6 +10,10 @@ window.PACELAB_DATA = {
     // Cambiar a true para abrirlas de nuevo.
     inscripcionesAbiertas: false,
     textoInscripcionesCerradas: 'Inscripciones pronto',
+    // Link externo de inscripción (sistema con base de corredores y cobro con Yappy).
+    // Si se completa y las inscripciones están abiertas, todos los botones "Inscribirme" llevan a este link.
+    // Vacío = se usa el formulario propio de inscripcion.html.
+    linkInscripcion: '',
     whatsapp: '',   // Número con código de país, solo dígitos. Ej: '50761234567'
     email: 'info@pacelabpanama.com',
     // Dónde llegan las inscripciones del formulario. Vacío = se envían por WhatsApp (si hay número) o por correo.
@@ -55,23 +59,24 @@ window.PACELAB_DATA = {
       kit: [{ img: 'assets/img/camiseta-potrerillos-trail.webp', label: 'Camiseta oficial' }, { img: 'assets/img/medalla-potrerillos-trail.webp', label: 'Medalla' }],
     },
     {
-      id: 'hybrid-race', nombre: 'Hybrid Race', fecha: '2027-04-25', hora: '', circuito: 'hybrid', distancias: ['5K'], precios: {},
+      id: 'hybrid-race', nombre: 'Hybrid Race', fecha: '2027-04-25', hora: '', circuito: 'hybrid', distancias: ['4K'], precios: {},
       tema: 'hybrid', color: '#e0365b', poster: 'assets/img/poster-hybrid-race.webp', mascota: '',
       info: {
         descripcion: 'Un desafío que combina carrera y ejercicios funcionales en una experiencia de fuerza, resistencia y determinación. Pone a prueba tu capacidad física y mental: alternas tramos de carrera con 8 estaciones funcionales. Organizan PaceLab y BlackBox.',
         lugar: 'Salón Don Ramón, Feria de David, Chiriquí',
-        incluye: ['8 estaciones funcionales', 'Cronometraje electrónico', 'Hidratación y recuperación', 'Recuerdo oficial del evento'],
+        incluye: ['8 estaciones funcionales', 'Cronometraje electrónico', 'Hidratación y recuperación'],
       },
-      kit: [{ img: 'assets/img/toalla-hybrid-race.webp', label: 'Toalla Hybrid Race' }],
+      // Categorías por parejas (en la ficha reemplazan al kit)
+      categorias: ['2 mujeres', '2 hombres', '1 hombre y 1 mujer (mixto)'],
       estaciones: [
-        { nombre: 'Row', meta: '1.000 m', icono: 'assets/img/estacion-row.webp' },
-        { nombre: 'Sled push / pull', meta: '64 m', icono: 'assets/img/estacion-sled.webp' },
-        { nombre: 'Sandbag lunges', meta: '80 m', icono: 'assets/img/estacion-lunges.webp' },
-        { nombre: 'Farmers carry', meta: '100 m', icono: 'assets/img/estacion-farmers.webp' },
-        { nombre: 'Burpee broad jump', meta: '80 m', icono: 'assets/img/estacion-burpee.webp' },
-        { nombre: 'DB box step overs', meta: '40 rep.', icono: 'assets/img/estacion-stepover.webp' },
-        { nombre: 'DB ground to overhead', meta: '40 rep.', icono: 'assets/img/estacion-overhead.webp' },
-        { nombre: 'Wall balls', meta: '100 rep.', icono: 'assets/img/estacion-wallballs.webp' },
+        { nombre: 'Row', icono: 'assets/img/estacion-row.webp' },
+        { nombre: 'Sled push / pull', icono: 'assets/img/estacion-sled.webp' },
+        { nombre: 'Sandbag lunges', icono: 'assets/img/estacion-lunges.webp' },
+        { nombre: 'Farmers carry', icono: 'assets/img/estacion-farmers.webp' },
+        { nombre: 'Burpee broad jump', icono: 'assets/img/estacion-burpee.webp' },
+        { nombre: 'DB box step overs', icono: 'assets/img/estacion-stepover.webp' },
+        { nombre: 'DB ground to overhead', icono: 'assets/img/estacion-overhead.webp' },
+        { nombre: 'Wall balls', icono: 'assets/img/estacion-wallballs.webp' },
       ],
     },
     {

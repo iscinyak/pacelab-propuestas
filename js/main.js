@@ -35,10 +35,10 @@
   const proximas = CARRERAS.filter((c) => !c.past);
 
   const waUrl = (text) => (CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}` : null);
-  const signupHref = (c) => `inscripcion.html?carrera=${c.id}`;
-
   // Inscripciones abiertas o cerradas: CONFIG.inscripcionesAbiertas en js/datos.js
   const INSC_OPEN = CONFIG.inscripcionesAbiertas !== false;
+  const EXT = (CONFIG.linkInscripcion || '').trim(); // link externo (base de corredores + Yappy)
+  const signupHref = (c) => (EXT || `inscripcion.html?carrera=${c.id}`);
   const SOON = CONFIG.textoInscripcionesCerradas || 'Inscripciones pronto';
   const soonChip = (cls) => `<span class="btn ${cls} is-disabled is-soon" aria-disabled="true">${esc(SOON)}</span>`;
 
@@ -373,11 +373,17 @@
     const est = $('.race-modal__estaciones', modal);
     est.hidden = !(c.estaciones && c.estaciones.length);
     $('ol', est).innerHTML = (c.estaciones || []).map((s, i) => `
-      <li><span class="est__num">${pad(i + 1)}</span><img src="${BASE}${s.icono}" alt="" width="48" height="48" loading="lazy"><span class="est__txt"><strong>${esc(s.nombre)}</strong><span>${esc(s.meta)}</span></span></li>`).join('');
+      <li><img src="${BASE}${s.icono}" alt="" width="48" height="48" loading="lazy"><span class="est__txt"><strong>${esc(s.nombre)}</strong>${s.meta ? `<span>${esc(s.meta)}</span>` : ''}</span></li>`).join('');
 
+    // "Tu kit" (camiseta y medalla) o, si la carrera tiene categorías (Hybrid Race), "Categorías"
     const kit = $('.race-modal__kit', modal);
-    kit.hidden = !(c.kit && c.kit.length);
-    $('ul', kit).innerHTML = (c.kit || []).map((k) => `
+    const cats = c.categorias || [];
+    kit.hidden = !(cats.length || (c.kit && c.kit.length));
+    kit.classList.toggle('is-cats', cats.length > 0);
+    $('h3', kit).textContent = cats.length ? 'Categorías' : 'Tu kit';
+    $('ul', kit).innerHTML = cats.length
+      ? cats.map((t) => `<li class="cat"><strong>${esc(t)}</strong></li>`).join('')
+      : (c.kit || []).map((k) => `
       <li><img src="${BASE}${k.img}" alt="${esc(k.label)} de ${esc(c.nombre)}" loading="lazy"><span>${esc(k.label)}</span></li>`).join('');
     $('.race-modal__cta-wrap', modal).innerHTML = c.past
       ? '<span class="btn btn--block is-disabled" aria-disabled="true">Carrera finalizada</span>'
@@ -504,6 +510,18 @@
 
   /* ---------- Enlaces generales de WhatsApp ---------- */
   const generalWa = waUrl('Hola PaceLab, quiero información sobre la temporada 2027.');
+
+  /* ---------- Inscripciones abiertas con link externo: todos los enlaces de inscripción van ahí ---------- */
+  if (INSC_OPEN && EXT) {
+    $$('a[href^="inscripcion.html"]:not([data-wa-link])').forEach((a) => {
+      a.href = EXT; a.target = '_blank'; a.rel = 'noopener';
+    });
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a.race__cta, a.race-modal__cta');
+      if (a) { a.target = '_blank'; a.rel = 'noopener'; }
+    }, true);
+    if ($('#regForm')) location.replace(EXT); // la página propia de inscripción redirige al link
+  }
 
   /* ---------- Inscripciones cerradas: ajustar menú, botones y la página de Inscripción ---------- */
   if (!INSC_OPEN) {
