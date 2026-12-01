@@ -1053,6 +1053,27 @@ img.puzzle { width: 100%; max-width: 520px; margin-inline: auto; border-radius: 
 }
 .powered img { width: auto; height: 30px; }
 
+/* ---------- Inscripciones cerradas (CONFIG.inscripcionesAbiertas = false) ---------- */
+.btn.is-soon, .btn.is-soon:hover, .btn.is-soon:active {
+  background: var(--soon-bg); color: var(--soon-fg); border-color: transparent;
+  box-shadow: none; transform: none; cursor: default;
+}
+.insc-closed-wrap { display: flex; justify-content: center; }
+.insc-closed-card {
+  width: 100%; max-width: 620px; padding: clamp(28px, 5vw, 48px);
+  border-radius: var(--r-lg); background: var(--surface); text-align: center;
+  box-shadow: var(--shadow);
+}
+.insc-closed-card img { width: 150px; height: auto; margin: 0 auto 14px; filter: drop-shadow(0 18px 20px rgba(0, 0, 0, .22)); }
+.insc-closed-card h2 { margin-bottom: 14px; font-size: clamp(2rem, 4vw, 2.8rem); }
+.insc-closed-card p { max-width: 46ch; margin: 0 auto; color: var(--muted); }
+.insc-closed-card__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+@media (max-width: 560px) { .insc-closed-card__actions .btn { width: 100%; } }
+:root { --soon-bg: var(--surface-2); --soon-fg: var(--muted); }
+.insc-closed-card { border: 1px solid var(--line); }
+.insc-closed .tabbar { grid-template-columns: repeat(4, 1fr); }
+.insc-closed-card h2 { font-size: clamp(1.45rem, 5.2vw, 2.2rem); }
+
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

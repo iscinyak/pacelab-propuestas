@@ -66,6 +66,13 @@ Las dos comparten contenido, datos, ficha animada de cada carrera, formulario de
 - `assets/img/`: pósters, mascotas recortadas, medallas, logos y miniaturas de las propuestas
 - `og-image.jpg`: vista previa al compartir el link por WhatsApp o redes
 
+## Abrir o cerrar inscripciones
+En `js/datos.js`, `CONFIG.inscripcionesAbiertas`:
+- `false` (estado actual): los botones de inscripción muestran "Inscripciones pronto" sin enlace, el botón "Inscríbete" desaparece del menú y del pie, y la página de Inscripción muestra un aviso en lugar del formulario.
+- `true`: todo vuelve a funcionar con el formulario.
+
+Al abrirlas, actualizar también la frase "abren pronto" en `llms.txt` y `llms-full.txt`.
+
 ## Cómo editar (`js/datos.js`)
 - `CONFIG.endpoint`: dónde llegan las inscripciones (por ejemplo un formulario de Formspree). Si está vacío, la inscripción se envía por WhatsApp (si hay número) o por correo a info@pacelabpanama.com.
 - `CONFIG.whatsapp`: número con código de país, solo dígitos (ej. `50761234567`).

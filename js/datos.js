@@ -6,6 +6,10 @@ window.PACELAB_DATA = {
      CONFIGURACIÓN: completar con los datos reales
      ===================================================== */
   CONFIG: {
+    // INSCRIPCIONES: false = cerradas (botones muestran "Inscripciones pronto" y el formulario se oculta).
+    // Cambiar a true para abrirlas de nuevo.
+    inscripcionesAbiertas: false,
+    textoInscripcionesCerradas: 'Inscripciones pronto',
     whatsapp: '',   // Número con código de país, solo dígitos. Ej: '50761234567'
     email: 'info@pacelabpanama.com',
     // Dónde llegan las inscripciones del formulario. Vacío = se envían por WhatsApp (si hay número) o por correo.

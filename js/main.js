@@ -37,6 +37,11 @@
   const waUrl = (text) => (CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}` : null);
   const signupHref = (c) => `inscripcion.html?carrera=${c.id}`;
 
+  // Inscripciones abiertas o cerradas: CONFIG.inscripcionesAbiertas en js/datos.js
+  const INSC_OPEN = CONFIG.inscripcionesAbiertas !== false;
+  const SOON = CONFIG.textoInscripcionesCerradas || 'Inscripciones pronto';
+  const soonChip = (cls) => `<span class="btn ${cls} is-disabled is-soon" aria-disabled="true">${esc(SOON)}</span>`;
+
   // Compartido con js/inscripcion.js
   window.PACELAB = { CONFIG, CARRERAS, CIRCUITOS, MESES, esc, parseDate, waUrl, reduceMotion, BASE };
 
@@ -134,7 +139,9 @@
         </div>
         ${c.past
           ? '<span class="btn btn--block race__cta is-disabled" aria-disabled="true">Finalizada</span>'
-          : `<a class="btn btn--primary btn--block race__cta" href="${signupHref(c)}">Inscribirme</a>`}
+          : INSC_OPEN
+            ? `<a class="btn btn--primary btn--block race__cta" href="${signupHref(c)}">Inscribirme</a>`
+            : soonChip('btn--block race__cta')}
       </div>
     </article>`;
 
@@ -153,7 +160,9 @@
       ${c.mascota ? `<img class="row__mascot" src="${BASE}${c.mascota}" alt="" width="233" height="280" loading="lazy">` : '<span class="row__mascot" aria-hidden="true"></span>'}
       ${c.past
         ? '<span class="btn race__cta is-disabled" aria-disabled="true">Finalizada</span>'
-        : `<a class="btn btn--primary race__cta" href="${signupHref(c)}">Inscribirme</a>`}
+        : INSC_OPEN
+          ? `<a class="btn btn--primary race__cta" href="${signupHref(c)}">Inscribirme</a>`
+          : soonChip('race__cta')}
     </article>`;
 
   $$('[data-races]').forEach((el) => {
@@ -372,7 +381,9 @@
       <li><img src="${BASE}${k.img}" alt="${esc(k.label)} de ${esc(c.nombre)}" loading="lazy"><span>${esc(k.label)}</span></li>`).join('');
     $('.race-modal__cta-wrap', modal).innerHTML = c.past
       ? '<span class="btn btn--block is-disabled" aria-disabled="true">Carrera finalizada</span>'
-      : `<a class="btn btn--primary race-modal__cta" href="${signupHref(c)}">Inscribirme en ${esc(c.nombre)}</a>`;
+      : INSC_OPEN
+        ? `<a class="btn btn--primary race-modal__cta" href="${signupHref(c)}">Inscribirme en ${esc(c.nombre)}</a>`
+        : soonChip('btn--block');
 
     const mascot = $('.race-modal__mascot', modal);
     mascot.hidden = !c.mascota;
@@ -493,6 +504,45 @@
 
   /* ---------- Enlaces generales de WhatsApp ---------- */
   const generalWa = waUrl('Hola PaceLab, quiero información sobre la temporada 2027.');
+
+  /* ---------- Inscripciones cerradas: ajustar menú, botones y la página de Inscripción ---------- */
+  if (!INSC_OPEN) {
+    html.classList.add('insc-closed');
+    $$('a[href^="inscripcion.html"]').forEach((a) => {
+      if (a.hasAttribute('data-wa-link')) {
+        // Sin número de WhatsApp, estos enlaces llevaban a Inscripción: se ocultan mientras está cerrada
+        if (!generalWa) (a.closest('footer li') || a).hidden = true;
+        return;
+      }
+      if (a.closest('nav') || a.classList.contains('hdr__cta')) { a.hidden = true; return; }
+      if (a.closest('footer li')) { a.closest('li').hidden = true; return; }
+      if (a.classList.contains('btn')) {
+        const chip = document.createElement('span');
+        chip.className = `${a.className} is-disabled is-soon`;
+        chip.setAttribute('aria-disabled', 'true');
+        chip.textContent = SOON;
+        a.replaceWith(chip);
+      }
+    });
+
+    const reg = $('.reg');
+    if (reg) {
+      const lead = $('.page-head .lead, .phead .lead');
+      if (lead) lead.textContent = 'Las inscripciones de la temporada 2027 abren pronto.';
+      reg.className = `${reg.classList.contains('wrap') ? 'wrap' : 'container'} insc-closed-wrap`;
+      reg.innerHTML = `
+        <div class="insc-closed-card">
+          <img src="${BASE}assets/img/mascota-guepardo-md.webp" alt="" width="478" height="600">
+          <h2>Las inscripciones abren pronto</h2>
+          <p>Estamos preparando las inscripciones del Circuito PaceLab 2027. Mientras tanto, revisa el calendario y síguenos en Instagram para enterarte cuando abran.</p>
+          <div class="insc-closed-card__actions">
+            <a class="btn btn--primary" href="eventos.html">Ver calendario 2027</a>
+            <a class="btn btn--light" href="https://www.instagram.com/pacelab.club/" target="_blank" rel="noopener">Seguir @pacelab.club</a>
+          </div>
+        </div>`;
+    }
+  }
+
   if (generalWa) {
     $$('[data-wa-link]').forEach((a) => { a.href = generalWa; a.target = '_blank'; a.rel = 'noopener'; });
   }
