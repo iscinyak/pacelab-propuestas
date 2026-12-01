@@ -13,11 +13,11 @@ Publicado con GitHub Pages desde la rama `main` del repositorio `iscinyak/pacela
 | Registro | Tipo | Valor | Proxy |
 |---|---|---|---|
 | `www` | CNAME | `iscinyak.github.io` | DNS only (nube gris) |
-| `@` (raíz) | A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` | DNS only (nube gris) |
+| `@` (raíz) | A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` | Proxied (nube naranja) |
 | `fotos` | CNAME | `iscinyak.github.io` | Proxied (sin cambios) |
 | `running` | A | `204.12.245.192` | Proxied (sin cambios, servidor anterior) |
 
-`www` y la raíz deben quedar en "DNS only" para que GitHub renueve solo el certificado HTTPS. `pacelabpanama.com` redirige a `https://www.pacelabpanama.com/`.
+`www` debe quedar en "DNS only" para que GitHub renueve solo su certificado HTTPS. La raíz va con proxy de Cloudflare: Cloudflare pone el certificado de `pacelabpanama.com` y GitHub redirige a `https://www.pacelabpanama.com/` conservando la ruta.
 
 ## Dos propuestas
 Abrir **`propuestas.html`** para ver las dos opciones lado a lado y entrar a cada una.
