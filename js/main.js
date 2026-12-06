@@ -6,9 +6,9 @@
   if (!DATA) return;
   const { CONFIG, INFO_EJEMPLO } = DATA;
   const BASE = document.documentElement.dataset.base || ''; // ruta a la raíz del sitio: '' en la propuesta 1, '../' en la propuesta 2
-  const CARRERAS = DATA.CARRERAS.map((c) => ({ ...c }));
+  const CARRERAS = [...DATA.CARRERAS, ...(DATA.OTRAS_CARRERAS || [])].map((c) => ({ ...c }));
 
-  const CIRCUITOS = { summer: 'Summer Circuit', hybrid: 'Hybrid Race', adventure: 'Adventure Circuit' };
+  const CIRCUITOS = { summer: 'Summer Circuit', hybrid: 'Hybrid Race', adventure: 'Adventure Circuit', otras: 'Otras carreras' };
   const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const MESES_CORTO = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -32,15 +32,21 @@
     c.diaMes = `${c.date.getDate()} de ${MESES[c.date.getMonth()]}`;
     c.dist = joinDist(c.distancias);
   });
+  CARRERAS.sort((a, b) => a.date - b.date);
   const proximas = CARRERAS.filter((c) => !c.past);
+  const CIRCUITO = CARRERAS.filter((c) => c.circuito !== 'otras'); // Circuito PaceLab 2027
+  const OTRAS = CARRERAS.filter((c) => c.circuito === 'otras');     // otras carreras (La Fontana, etc.)
 
   const waUrl = (text) => (CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}` : null);
-  // Inscripciones abiertas o cerradas: CONFIG.inscripcionesAbiertas en js/datos.js
-  const INSC_OPEN = CONFIG.inscripcionesAbiertas !== false;
-  const EXT = (CONFIG.linkInscripcion || '').trim(); // link externo (base de corredores + Yappy)
-  const signupHref = (c) => (EXT || `inscripcion.html?carrera=${c.id}`);
+  // Inscripción por carrera: cada una lleva su propio link (campo "inscripcion" en js/datos.js,
+  // con el slug que genera el panel). Sin link, su botón dice "Inscripciones pronto".
+  const regUrl = (c) => (c.inscripcion || '').trim();
+  const INSC_OPEN = proximas.some((c) => regUrl(c)); // hay al menos una carrera con inscripción abierta
   const SOON = CONFIG.textoInscripcionesCerradas || 'Inscripciones pronto';
   const soonChip = (cls) => `<span class="btn ${cls} is-disabled is-soon" aria-disabled="true">${esc(SOON)}</span>`;
+  const signupBtn = (c, cls, label) => (regUrl(c)
+    ? `<a class="btn btn--primary ${cls}" href="${esc(regUrl(c))}" target="_blank" rel="noopener">${label}</a>`
+    : soonChip(cls));
 
   // Compartido con js/inscripcion.js
   window.PACELAB = { CONFIG, CARRERAS, CIRCUITOS, MESES, esc, parseDate, waUrl, reduceMotion, BASE };
@@ -139,9 +145,7 @@
         </div>
         ${c.past
           ? '<span class="btn btn--block race__cta is-disabled" aria-disabled="true">Finalizada</span>'
-          : INSC_OPEN
-            ? `<a class="btn btn--primary btn--block race__cta" href="${signupHref(c)}">Inscribirme</a>`
-            : soonChip('btn--block race__cta')}
+          : signupBtn(c, 'btn--block race__cta', 'Inscribirme')}
       </div>
     </article>`;
 
@@ -160,14 +164,12 @@
       ${c.mascota ? `<img class="row__mascot" src="${BASE}${c.mascota}" alt="" width="233" height="280" loading="lazy">` : '<span class="row__mascot" aria-hidden="true"></span>'}
       ${c.past
         ? '<span class="btn race__cta is-disabled" aria-disabled="true">Finalizada</span>'
-        : INSC_OPEN
-          ? `<a class="btn btn--primary race__cta" href="${signupHref(c)}">Inscribirme</a>`
-          : soonChip('race__cta')}
+        : signupBtn(c, 'race__cta', 'Inscribirme')}
     </article>`;
 
   $$('[data-races]').forEach((el) => {
     const mode = el.dataset.races;
-    const list = mode === 'upcoming' ? proximas.slice(0, Number(el.dataset.limit) || 3) : CARRERAS;
+    const list = mode === 'upcoming' ? proximas.slice(0, Number(el.dataset.limit) || 3) : mode === 'otras' ? OTRAS : CIRCUITO;
     const tpl = el.dataset.layout === 'row' ? raceRow : raceCard;
     el.innerHTML = list.length ? list.map(tpl).join('') : '<p class="lead">La temporada 2027 terminó. Muy pronto anunciamos las carreras de 2028.</p>';
   });
@@ -185,7 +187,7 @@
         <span class="stop__dist">${c.distancias.join(' · ')}${c === proximas[0] ? ' · Próxima' : ''}</span>
       </button>
     </li>`;
-  $$('[data-route]').forEach((el) => { el.innerHTML = CARRERAS.map(routeStop).join(''); });
+  $$('[data-route]').forEach((el) => { el.innerHTML = CIRCUITO.map(routeStop).join(''); });
 
   /* =====================================================
      FICHA DE CARRERA (modal)
@@ -387,9 +389,7 @@
       <li><img src="${BASE}${k.img}" alt="${esc(k.label)} de ${esc(c.nombre)}" loading="lazy"><span>${esc(k.label)}</span></li>`).join('');
     $('.race-modal__cta-wrap', modal).innerHTML = c.past
       ? '<span class="btn btn--block is-disabled" aria-disabled="true">Carrera finalizada</span>'
-      : INSC_OPEN
-        ? `<a class="btn btn--primary race-modal__cta" href="${signupHref(c)}">Inscribirme en ${esc(c.nombre)}</a>`
-        : soonChip('btn--block');
+      : signupBtn(c, regUrl(c) ? 'race-modal__cta' : 'btn--block', `Inscribirme en ${esc(c.nombre)}`);
 
     const mascot = $('.race-modal__mascot', modal);
     mascot.hidden = !c.mascota;
@@ -483,7 +483,7 @@
   filters.forEach((btn) => btn.addEventListener('click', () => {
     const f = btn.dataset.filter;
     filters.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    $$('.race').forEach((race) => {
+    $$('[data-races="all"] .race').forEach((race) => {
       const show = f === 'all' || race.dataset.circuit === f;
       race.hidden = !show;
       race.classList.remove('is-entering');
@@ -511,19 +511,14 @@
   /* ---------- Enlaces generales de WhatsApp ---------- */
   const generalWa = waUrl('Hola PaceLab, quiero información sobre la temporada 2027.');
 
-  /* ---------- Inscripciones abiertas con link externo: todos los enlaces de inscripción van ahí ---------- */
-  if (INSC_OPEN && EXT) {
-    $$('a[href^="inscripcion.html"]:not([data-wa-link])').forEach((a) => {
-      a.href = EXT; a.target = '_blank'; a.rel = 'noopener';
-    });
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a.race__cta, a.race-modal__cta');
-      if (a) { a.target = '_blank'; a.rel = 'noopener'; }
-    }, true);
-    if ($('#regForm')) location.replace(EXT); // la página propia de inscripción redirige al link
-  }
+  /* ---------- Otras carreras: la sección de Eventos aparece solo si hay alguna cargada ---------- */
+  $$('[data-otras]').forEach((el) => { el.hidden = !OTRAS.length; });
 
-  /* ---------- Inscripciones cerradas: ajustar menú, botones y la página de Inscripción ---------- */
+  /* ---------- Página de Inscripción: lista de carreras, cada una con el link a su formulario ---------- */
+  const inscLead = $('.page-head [data-insc-lead]');
+  if (inscLead && !INSC_OPEN) inscLead.textContent = 'Las inscripciones de la temporada 2027 abren pronto. Aquí tendrás el botón de cada carrera.';
+
+  /* ---------- Ninguna carrera con inscripción abierta: ocultar "Inscríbete" y desactivar los botones generales ---------- */
   if (!INSC_OPEN) {
     html.classList.add('insc-closed');
     $$('a[href^="inscripcion.html"]').forEach((a) => {
@@ -542,23 +537,6 @@
         a.replaceWith(chip);
       }
     });
-
-    const reg = $('.reg');
-    if (reg) {
-      const lead = $('.page-head .lead, .phead .lead');
-      if (lead) lead.textContent = 'Las inscripciones de la temporada 2027 abren pronto.';
-      reg.className = `${reg.classList.contains('wrap') ? 'wrap' : 'container'} insc-closed-wrap`;
-      reg.innerHTML = `
-        <div class="insc-closed-card">
-          <img src="${BASE}assets/img/mascota-guepardo-md.webp" alt="" width="478" height="600">
-          <h2>Las inscripciones abren pronto</h2>
-          <p>Estamos preparando las inscripciones del Circuito PaceLab 2027. Mientras tanto, revisa el calendario y síguenos en Instagram para enterarte cuando abran.</p>
-          <div class="insc-closed-card__actions">
-            <a class="btn btn--primary" href="eventos.html">Ver calendario 2027</a>
-            <a class="btn btn--light" href="https://www.instagram.com/pacelab.club/" target="_blank" rel="noopener">Seguir @pacelab.club</a>
-          </div>
-        </div>`;
-    }
   }
 
   if (generalWa) {

@@ -353,6 +353,9 @@ h3 {
 .tag--summer { color: var(--teal-ink); }
 .tag--hybrid { color: #b8324a; }
 .tag--adventure { color: #a94c14; }
+.tag--otras { color: var(--ink); }
+.races-note { margin: 32px 0 0; text-align: center; color: var(--muted); }
+.races-note a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 .race.is-past .race__poster img { filter: grayscale(.9); opacity: .75; }
 .race__cta.is-disabled { background: var(--sand); color: var(--muted); box-shadow: none; cursor: default; }

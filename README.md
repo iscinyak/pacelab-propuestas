@@ -66,12 +66,22 @@ Las dos comparten contenido, datos, ficha animada de cada carrera, formulario de
 - `assets/img/`: pósters, mascotas recortadas, medallas, logos y miniaturas de las propuestas
 - `og-image.jpg`: vista previa al compartir el link por WhatsApp o redes
 
-## Abrir o cerrar inscripciones
-En `js/datos.js`, `CONFIG.inscripcionesAbiertas`:
-- `false` (estado actual): los botones de inscripción muestran "Inscripciones pronto" sin enlace, el botón "Inscríbete" desaparece del menú y del pie, y la página de Inscripción muestra un aviso en lugar del formulario.
-- `true`: todo vuelve a funcionar con el formulario.
+## Inscripciones: un link por carrera
+La inscripción la hace el panel del cliente (base de corredores + cobro con Yappy). Al crear una carrera en el panel se genera un link con un slug único; ese link se pega en el campo `inscripcion` de esa carrera en `js/datos.js`:
+
+```js
+id: 'hybrid-race', ... ,
+inscripcion: 'https://…/slug-que-genera-el-panel',
+```
+
+- Carrera con link: sus botones "Inscribirme" (tarjeta y ficha) abren ese formulario en una pestaña nueva.
+- Carrera sin link (estado actual de todas): su botón muestra "Inscripciones pronto".
+- Mientras ninguna carrera tenga link, "Inscríbete" desaparece del menú y del pie. Con al menos una, vuelve y lleva a `inscripcion.html`, que lista las carreras con su botón.
 
 Al abrirlas, actualizar también la frase "abren pronto" en `llms.txt` y `llms-full.txt`.
+
+## Otras carreras (fuera del circuito)
+Carreras que PaceLab organiza o cronometra para otros (ej. La Fontana, enero): se agregan en `OTRAS_CARRERAS` al final de `js/datos.js`, con los mismos campos y `circuito: 'otras'` (hay un ejemplo comentado). Con al menos una, aparece la sección "Otras carreras" en Eventos y la carrera entra en "Próximas carreras" de Inicio y en Inscripción.
 
 ## Cómo editar (`js/datos.js`)
 - `CONFIG.endpoint`: dónde llegan las inscripciones (por ejemplo un formulario de Formspree). Si está vacío, la inscripción se envía por WhatsApp (si hay número) o por correo a info@pacelabpanama.com.
