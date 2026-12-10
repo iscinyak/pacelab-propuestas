@@ -81,7 +81,7 @@ inscripcion: 'https://…/slug-que-genera-el-panel',
 Al abrirlas, actualizar también la frase "abren pronto" en `llms.txt` y `llms-full.txt`.
 
 ## Otras carreras (fuera del circuito)
-Carreras que PaceLab organiza o cronometra para otros (ej. La Fontana, enero): se agregan en `OTRAS_CARRERAS` al final de `js/datos.js`, con los mismos campos y `circuito: 'otras'` (hay un ejemplo comentado). Con al menos una, aparece la sección "Otras carreras" en Eventos y la carrera entra en "Próximas carreras" de Inicio y en Inscripción.
+Carreras que PaceLab organiza o cronometra para otros (ej. La Fontana, enero): se agregan en `OTRAS_CARRERAS` al final de `js/datos.js`, con los mismos campos y `circuito: 'otras'` (hay un ejemplo comentado). Mientras alguna no haya pasado, aparece arriba en Eventos como "Próximo evento" (o "Próximos eventos") y la carrera entra en "Próximas carreras" de Inicio y en Inscripción.
 
 ## Cómo editar (`js/datos.js`)
 - `CONFIG.endpoint`: dónde llegan las inscripciones (por ejemplo un formulario de Formspree). Si está vacío, la inscripción se envía por WhatsApp (si hay número) o por correo a info@pacelabpanama.com.

@@ -36,6 +36,7 @@
   const proximas = CARRERAS.filter((c) => !c.past);
   const CIRCUITO = CARRERAS.filter((c) => c.circuito !== 'otras'); // Circuito PaceLab 2027
   const OTRAS = CARRERAS.filter((c) => c.circuito === 'otras');     // otras carreras (La Fontana, etc.)
+  const OTRAS_PROX = OTRAS.filter((c) => !c.past);                  // las que aún no pasan: sección Próximo evento
 
   const waUrl = (text) => (CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}` : null);
   // Inscripción por carrera: cada una lleva su propio link (campo "inscripcion" en js/datos.js,
@@ -169,7 +170,7 @@
 
   $$('[data-races]').forEach((el) => {
     const mode = el.dataset.races;
-    const list = mode === 'upcoming' ? proximas.slice(0, Number(el.dataset.limit) || 3) : mode === 'otras' ? OTRAS : CIRCUITO;
+    const list = mode === 'upcoming' ? proximas.slice(0, Number(el.dataset.limit) || 3) : mode === 'otras' ? OTRAS_PROX : CIRCUITO;
     const tpl = el.dataset.layout === 'row' ? raceRow : raceCard;
     el.innerHTML = list.length ? list.map(tpl).join('') : '<p class="lead">La temporada 2027 terminó. Muy pronto anunciamos las carreras de 2028.</p>';
   });
@@ -524,8 +525,9 @@
   /* ---------- Enlaces generales de WhatsApp ---------- */
   const generalWa = waUrl('Hola PaceLab, quiero información sobre la temporada 2027.');
 
-  /* ---------- Otras carreras: la sección de Eventos aparece solo si hay alguna cargada ---------- */
-  $$('[data-otras]').forEach((el) => { el.hidden = !OTRAS.length; });
+  /* ---------- Próximo evento (Eventos): carreras fuera del circuito que aún no pasan; se oculta si no hay ---------- */
+  $$('[data-otras]').forEach((el) => { el.hidden = !OTRAS_PROX.length; });
+  $$('[data-otras-title]').forEach((el) => { el.textContent = OTRAS_PROX.length > 1 ? 'Próximos eventos' : 'Próximo evento'; });
 
   /* ---------- Página de Inscripción: lista de carreras, cada una con el link a su formulario ---------- */
   const inscLead = $('.page-head [data-insc-lead]');
