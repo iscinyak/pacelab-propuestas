@@ -88,6 +88,33 @@
     },
     {
       "@type": "SportsEvent",
+      "@id": "https://www.pacelabpanama.com/eventos.html#la-fontana",
+      "name": "Carrera 5K La Fontana 2027",
+      "startDate": "2027-01-17T07:00",
+      "endDate": "2027-01-17",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "sport": "Running",
+      "description": "Carrera de 5K por las calles de La Fontana, con salida y llegada en el Parque N.º 1. Calentamiento 6:30 a. m., salida 7:00 a. m. y Kids Race 8:00 a. m. Organiza PaceLab Club.",
+      "image": "https://www.pacelabpanama.com/assets/img/poster-la-fontana.webp",
+      "url": "https://www.pacelabpanama.com/eventos.html#la-fontana",
+      "location": {
+        "@type": "Place",
+        "name": "Parque N.º 1, La Fontana",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "La Fontana",
+          "addressCountry": "PA"
+        }
+      },
+      "organizer": [
+        {
+          "@id": "https://www.pacelabpanama.com/#organizacion"
+        }
+      ]
+    },
+    {
+      "@type": "SportsEvent",
       "@id": "https://www.pacelabpanama.com/eventos.html#potrerillos-trail",
       "name": "Potrerillos Trail 2027",
       "startDate": "2027-03-07",
@@ -389,13 +416,17 @@
     </section>
 
     <!-- ============ OTRAS CARRERAS (fuera del circuito; se llenan desde OTRAS_CARRERAS en js/datos.js) ============ -->
-    <section class="section section--tight" id="otras-carreras" data-otras hidden>
+    <section class="section section--tight" id="otras-carreras" data-otras>
       <div class="container">
         <div class="section-head">
           <h2>Otras carreras</h2>
           <p class="lead">Carreras que organizamos y cronometramos fuera del Circuito PaceLab.</p>
         </div>
-        <div class="races" data-races="otras"></div>
+        <div class="races" data-races="otras">
+          <ul class="races-static">
+          <li><a href="eventos.html#la-fontana"><strong>Carrera 5K La Fontana</strong>: domingo 17 de enero de 2027 · 5K y Kids Race · Parque N.º 1, La Fontana</a></li>
+          </ul>
+        </div>
       </div>
     </section>
 

@@ -8,7 +8,7 @@
   const BASE = document.documentElement.dataset.base || ''; // ruta a la raíz del sitio: '' en la propuesta 1, '../' en la propuesta 2
   const CARRERAS = [...DATA.CARRERAS, ...(DATA.OTRAS_CARRERAS || [])].map((c) => ({ ...c }));
 
-  const CIRCUITOS = { summer: 'Summer Circuit', hybrid: 'Hybrid Race', adventure: 'Adventure Circuit', otras: 'Otras carreras' };
+  const CIRCUITOS = { summer: 'Summer Circuit', hybrid: 'Hybrid Race', adventure: 'Adventure Circuit', otras: 'Fuera del circuito' };
   const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const MESES_CORTO = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -324,6 +324,10 @@
             <h3>Las 8 estaciones</h3>
             <ol></ol>
           </div>
+          <div class="race-modal__mapa" hidden>
+            <h3>Recorrido</h3>
+            <a target="_blank" rel="noopener"><img alt="" loading="lazy"><span>Ver mapa completo</span></a>
+          </div>
           <div class="race-modal__kit" hidden>
             <h3>Tu kit</h3>
             <ul></ul>
@@ -387,6 +391,15 @@
       ? cats.map((t) => `<li class="cat"><strong>${esc(t)}</strong></li>`).join('')
       : (c.kit || []).map((k) => `
       <li><img src="${BASE}${k.img}" alt="${esc(k.label)} de ${esc(c.nombre)}" loading="lazy"><span>${esc(k.label)}</span></li>`).join('');
+
+    // Mapa del recorrido (opcional, campo "mapa")
+    const mapa = $('.race-modal__mapa', modal);
+    mapa.hidden = !c.mapa;
+    if (c.mapa) {
+      $('a', mapa).href = BASE + (c.mapaCompleto || c.mapa);
+      $('img', mapa).src = BASE + c.mapa;
+      $('img', mapa).alt = `Mapa del recorrido de ${c.nombre}`;
+    }
     $('.race-modal__cta-wrap', modal).innerHTML = c.past
       ? '<span class="btn btn--block is-disabled" aria-disabled="true">Carrera finalizada</span>'
       : signupBtn(c, regUrl(c) ? 'race-modal__cta' : 'btn--block', `Inscribirme en ${esc(c.nombre)}`);
