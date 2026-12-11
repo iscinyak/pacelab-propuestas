@@ -136,13 +136,14 @@ window.PACELAB_DATA = {
   OTRAS_CARRERAS: [
     {
       id: 'la-fontana', nombre: 'Carrera 5K La Fontana', fecha: '2027-01-17', hora: '07:00', circuito: 'otras', distancias: ['5K', 'Kids Race'], precios: {},
-      inscripcion: '',
+      inscripcion: 'https://running.pacelabpanama.com/inscribirme/la-fontana-2027-01-17',
       tema: '', color: '#12b5e5', poster: 'assets/img/poster-la-fontana.webp', mascota: '',
       mapa: 'assets/img/mapa-la-fontana.webp', mapaCompleto: 'assets/img/mapa-la-fontana-flyer.webp',
       info: {
         descripcion: 'Una carrera de 5K por las calles de La Fontana, con salida y llegada en el Parque N.º 1. Hay calentamiento antes de la salida y, al terminar los 5K, corre la Kids Race para los más pequeños. Organiza PaceLab Club.',
         lugar: 'Parque N.º 1, La Fontana',
         salida: '5K: 7:00 a. m. · Kids Race: 8:00 a. m.',
+        kits: 'Sábado 16 de enero, de 1:00 a 6:00 p. m., en Sportline',
         incluye: ['Medalla de la carrera', 'Calentamiento a las 6:30 a. m.', 'Kids Race a las 8:00 a. m.'],
       },
       kit: [{ img: 'assets/img/medalla-la-fontana.webp', label: 'Medalla' }],
