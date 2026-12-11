@@ -47,7 +47,7 @@ window.PACELAB_DATA = {
   CARRERAS: [
     {
       id: 'potrerillos-trail', nombre: 'Potrerillos Trail', fecha: '2027-03-07', hora: '', circuito: 'summer', distancias: ['5K', '10K'], precios: {},
-      inscripcion: '',
+      inscripcion: 'https://running.pacelabpanama.com/inscribirme/potrerillos-trail-2027-03-07',
       tema: 'trail', color: '#8cc63f', poster: 'assets/img/poster-potrerillos-trail.webp', mascota: 'assets/img/mascota-guepardo-sm.webp',
       info: {
         descripcion: 'Una experiencia de trail running que invita a desafiar tus límites en los senderos y paisajes naturales de Potrerillos. Para quienes disfrutan la aventura, el contacto con la naturaleza y el reto de conquistar cada kilómetro fuera del asfalto.',
